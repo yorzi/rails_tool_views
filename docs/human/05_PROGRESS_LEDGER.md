@@ -2,6 +2,13 @@
 
 每个本仓库人工编写的 commit 都有一个新的 WORK 小节和匹配的 Work-ID trailer。此记录是审阅入口，不替代代码、测试或正式发布批准。
 
+### WORK-20261111-01 — 独立 Rails 宿主与 esbuild 接入
+
+- DEP-010（IMPLEMENTATION_BUG）。缺少 `ApplicationController` 或配置的父类不支持 HTML 时，抛出带配置指引的 `ArgumentError`。宿主仍显式选择父类，以保留已有认证过滤器。DEP-011（FR-08 接入文档）。Getting Started 用 esbuild alias 从 Bundler 选中的 gem 路径解析现有 factory。
+- 审阅时可运行 `bundle exec ruby test/parent_controller_host_test.rb`，并在 esbuild 宿主执行 Getting Started 的命令，确认注册名为 `rails-tool-views`。
+- 本地验证。Rails 8.1.4 全套 151/1304，eager load、打包安装、文档示例、24 篇指南 lint 和版本化站点构建通过。独立宿主用例在 Rails 7.2.3.2 与 8.1.4.1 各通过 3/36。esbuild 0.28.2 与 Stimulus 3.2.2 的打包和注册验证通过。远端 CI 与浏览器交互未运行。
+- 更新 Configuration、Getting Started、CHANGELOG 与验收记录。数据、权限、可访问性及请求流程没有变化。无 Spec Delta。下一步由 owner 审阅。
+
 ### WORK-20261010-01 — Build ToolViews local v0
 
 **Date:** 2026-10-10

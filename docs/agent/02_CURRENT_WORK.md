@@ -1,5 +1,9 @@
 # Current work
 
+## Owner-requested host integration fixes (2026-11-11)
+
+- [x] WORK-20261111-01: DEP-010 actionable parent-controller diagnostics with independent Rails host coverage. DEP-011 esbuild setup using the bundled Stimulus factory. Verified locally.
+
 ## Owner-authorized consumer findings and 1.0.2 release (2026-10-30)
 
 - [x] WORK-20261030-01: rails_ai_admin DEP-006 fixed (installer keeps an existing Engine mount); DEP-001 confirmed as a documented process-wide constraint, documented in Configuration and listed as an owner decision in ROADMAP.

@@ -1,3 +1,10 @@
+# Pre-flight record — WORK-20261111-01
+
+- Owner requests DEP-010 and DEP-011 fixes on clean main at `31c89d6`. Reviewed the entrypoint, pinned baseline and tracked Spec snapshot, current work, Spec Delta Protocol, ADR 004, acceptance matrix and host integration guides.
+- DEP-010 is an IMPLEMENTATION_BUG in configuration diagnostics. An independent Rails host should expose a useful error both at eager load and at first controller load. Preserve the explicit host choice and inherited authentication filters.
+- DEP-011 is an implementation-aligned documentation gap under FR-08. Verify that the documented esbuild alias resolves the factory and registers it against the host's Stimulus application.
+- No Spec delta, data migration, new dependency or change to scope resolution. Verify the failing host cases and the explicit HTML parent before recording completion.
+
 # Pre-flight record — WORK-20261013-01
 
 Base: 3635c54, local v1 complete and awaiting manual inspection. Owner explicitly requested a review and audit with improvements on 2026-10-13.

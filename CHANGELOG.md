@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+- Fix: report how to set `config.parent_controller` when the configured controller is missing or cannot render HTML.
+- Docs: show how to bundle and register the shipped Stimulus controller with esbuild.
+
 ## [1.0.2] - 2026-10-30
 
 No migration or runtime dependency. Data saved by 0.1.0 through 1.0.1 upgrades unchanged.

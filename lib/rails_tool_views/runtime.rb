@@ -210,9 +210,14 @@ module RailsToolViews
 
     # The mounted controller needs CSRF protection, helpers and HTML rendering.
     def parent_controller # :nodoc:
-      parent = configuration.parent_controller.to_s.constantize
-      return parent if parent <= ::ActionController::Base
-      raise ArgumentError, "RailsToolViews parent_controller must inherit from ActionController::Base; #{parent} does not"
+      name = configuration.parent_controller.to_s
+      parent = name.safe_constantize
+      return parent if parent.is_a?(Class) && parent <= ::ActionController::Base
+
+      problem = parent.nil? ? "could not resolve #{name.inspect}" : "#{name.inspect} must inherit from ActionController::Base"
+      raise ArgumentError, "RailsToolViews: #{problem}. " \
+        "Set config.parent_controller in your RailsToolViews initializer to an ActionController::Base class, " \
+        'such as "ActionController::Base" or a host subclass.'
     end
 
     def access(scope, operation, **attributes) # :nodoc:

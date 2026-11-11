@@ -1,3 +1,12 @@
+# Post-flight record — WORK-20261111-01
+
+- [x] DEP-010: independent hosts without `ApplicationController` and with an API-only parent report how to set `config.parent_controller` during eager load or on first controller load. Both boot eagerly with an explicit HTML parent. Existing authenticated host subclass coverage passes.
+- [x] DEP-011: ran the documented alias and registration in a disposable host against a locally built and installed gem. esbuild resolves the packaged factory and the host's Stimulus application registers the resulting subclass.
+- [x] Local acceptance recorded in the matrix and Progress Ledger. Configuration and Getting Started cover the setup paths. The runtime flow diagrams still describe the same request flow.
+- [x] Implementation bug and documentation fix within the pinned intent. No migration, dependency, authorization, privacy or accessibility changes. No task-owned services or watchers started.
+
+Remote CI, browser tests and release checks were outside this local validation.
+
 # Post-flight record — WORK-20261013-01
 
 2026-10-13. Result: AUDIT_HARDENING_LOCAL_COMPLETE / COMMITTED_LOCAL / UNPUSHED / UNPUBLISHED / HUMAN_REVIEW_PENDING.

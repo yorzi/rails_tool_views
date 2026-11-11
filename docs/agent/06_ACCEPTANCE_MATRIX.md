@@ -200,3 +200,7 @@ FR-01/02/04/06/07, NFR-03/05 RELEASE_PASS: immutable v1.0.2→1964ed5; main CI 4
 ## WORK-20261030-04 — installer test isolation
 
 Test-only. Record-commit CI 40978385564 failed Ruby 4.0 and PostgreSQL on seed order caused by the new installer test. LOCAL_PASS after the fix: core 148/1268 on ten seeds including both CI seeds; Rails 7.2 and Ruby 4.0.9 on seed 10767. Remote CI result for this commit is reported in the session handoff.
+
+## WORK-20261111-01 — independent host configuration and esbuild
+
+FR-08 / NFR-03 LOCAL_PASS for these integration paths. The independent host suite passes on Rails 7.2.3.2, 8.1.4 and 8.1.4.1. It checks both controller errors in eager and lazy hosts and checks eager boot with an explicit HTML parent. Core on Rails 8.1.4 passes 151 tests and 1,304 assertions with eager load. The packaged-host smoke, docs examples, lint and versioned site build pass. A disposable esbuild 0.28.2 build resolves the alias from the locally installed gem and registers the resulting subclass with Stimulus 3.2.2. Remote CI and browser interaction were not checked in this work unit.

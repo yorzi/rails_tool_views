@@ -14,7 +14,7 @@ After reading this guide, you will know:
 
 * Install the engine into a Rails host.
 * Register a trusted view and persist its state.
-* Enable Turbo updates in an importmap application.
+* Enable Turbo updates in an importmap or esbuild application.
 * Resolve identity before accepting browser actions.
 
 ## Install the Engine
@@ -99,7 +99,24 @@ import railsToolViewsController from "rails_tool_views_controller"
 application.register("rails-tool-views", railsToolViewsController(Controller))
 ```
 
-Restart the server after you change `config/importmap.rb`. The asset exports a factory that takes your Stimulus `Controller` class, so the gem never loads a second copy of Stimulus. Without importmap, import the asset from `asset_path("rails_tool_views_controller.js")`, as the demo's `test/dummy/app/views/layouts/application.html.erb` does with Propshaft.
+Restart the server after you change `config/importmap.rb`. The asset exports a factory that takes your Stimulus `Controller` class, so the gem never loads a second copy of Stimulus.
+
+### Bundle the Controller with esbuild
+
+If your host uses esbuild, give the bare import an alias to the JavaScript file in the gem selected by Bundler. Run this from the host application root with the host's dependencies installed.
+
+```sh
+gem_root=$(bundle show rails_tool_views) || exit 1
+./node_modules/.bin/esbuild app/javascript/application.js \
+  --bundle --format=esm --outdir=app/assets/builds --public-path=/assets \
+  --alias:rails_tool_views_controller="$gem_root/app/assets/javascripts/rails_tool_views_controller.js"
+```
+
+Use the same import and registration shown above in the module where you set up your Stimulus `application`. Add the alias to the build command your host runs for `assets:precompile` so production builds resolve the same module.
+
+### Load the Controller with Propshaft
+
+To load the module directly in the browser, import it from `asset_path("rails_tool_views_controller.js")`, as the demo's `test/dummy/app/views/layouts/application.html.erb` does.
 
 ## Present and Restore
 

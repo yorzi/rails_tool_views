@@ -33,7 +33,15 @@ end
 
 `current_user` and `current_account` belong to your host authentication layer. Return no scope when authentication is absent; the Engine denies access. Never select actor or tenant from submitted arguments.
 
-Engine controllers inherit `ApplicationController`. Set `parent_controller` to your authenticated controller class name if required. It must inherit from `ActionController::Base`.
+Engine controllers inherit `::ApplicationController` by default. If your host has no `ApplicationController` or it inherits from `ActionController::API`, set an HTML-capable parent in `config/initializers/rails_tool_views.rb`.
+
+```ruby
+RailsToolViews.configure do |config|
+  config.parent_controller = "ActionController::Base"
+end
+```
+
+Use the name of your own `ActionController::Base` subclass when the Engine needs its authentication filters. RailsToolViews checks the setting when Rails loads the Engine controller. With eager loading enabled, an invalid parent raises during application boot.
 
 Your filters then run inside the Engine's controller, where route helpers without a receiver resolve against the Engine's routes. A filter that redirects, such as a sign-in check, calls your routes through `main_app`:
 
