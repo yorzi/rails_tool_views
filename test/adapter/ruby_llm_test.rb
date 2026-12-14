@@ -24,7 +24,8 @@ class RubyLLMAdapterTest < ActiveSupport::TestCase
     end
     assert_equal [:user, :assistant, :tool, :assistant], conversation.messages.map(&:role)
     tool_result = conversation.messages.find { |message| message.role == :tool }
-    assert_equal call.id, tool_result.tool_call_id
+    assert_equal conversation.messages.second.tool_calls.values.sole.id, tool_result.tool_call_id
+    assert_equal tool_result.tool_call_id, RailsToolViews::Presentation.sole.call_id
     acknowledgment = JSON.parse(tool_result.content)
     assert_equal %w[revision status surface_id], acknowledgment.keys.sort
     assert_equal acknowledgment["surface_id"], presenter.references.first[:surface_id]

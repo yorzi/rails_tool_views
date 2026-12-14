@@ -28,7 +28,7 @@ The engine also provides field-validation feedback, host controller inheritance,
 
 ## Patched Runtime Dependencies
 
-A clean Ruby installation may include older default gems even when your application lockfile uses patched versions. RailsToolViews requires patched CGI, ERB, Resolv, URI and Zlib versions. Use a patched Rails release in the host; the compatibility suite uses Rails 7.2.3.2 and 8.1.4.
+A clean Ruby installation may include older default gems even when your application lockfile uses patched versions. RailsToolViews requires patched CGI, ERB, Resolv, URI and Zlib versions. Check the [Public Contract]({% link _reference/public-contract.md %}) for the current Rails test matrix.
 
 ## Next Steps
 

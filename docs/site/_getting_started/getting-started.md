@@ -27,7 +27,7 @@ bin/rails generate rails_tool_views:install
 bin/rails db:migrate
 ```
 
-Use a patched Rails release. The compatibility suite covers Rails 7.2.3.2 and 8.1.4. The gem also requires patched versions of Ruby default gems used by Rails, including CGI, ERB, URI, Resolv and Zlib; Bundler installs these even when your Ruby includes an older default.
+Use Rails 8.1.4.1 or a later patched release. Rails 7.2 has unresolved advisories. See the [compatibility matrix]({% link _reference/public-contract.md %}) before upgrading an older host. The gem also requires patched versions of Ruby default gems used by Rails, including CGI, ERB, URI, Resolv and Zlib; Bundler installs these even when your Ruby includes an older default.
 
 For a local checkout, use `gem "rails_tool_views", path: "/path/to/rails_tool_views"` in the host Gemfile instead. Install `view_component` separately only if you use that renderer. RubyLLM is optional.
 
@@ -97,6 +97,13 @@ Then register it in `app/javascript/controllers/index.js`:
 import { Controller } from "@hotwired/stimulus"
 import railsToolViewsController from "rails_tool_views_controller"
 application.register("rails-tool-views", railsToolViewsController(Controller))
+```
+
+For a Sprockets host, expose the module through the host manifest as well:
+
+```js
+// app/assets/config/manifest.js
+//= link rails_tool_views_controller.js
 ```
 
 Restart the server after you change `config/importmap.rb`. The asset exports a factory that takes your Stimulus `Controller` class, so the gem never loads a second copy of Stimulus.

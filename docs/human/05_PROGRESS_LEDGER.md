@@ -2,6 +2,12 @@
 
 每个本仓库人工编写的 commit 都有一个新的 WORK 小节和匹配的 Work-ID trailer。此记录是审阅入口，不替代代码、测试或正式发布批准。
 
+### WORK-20261214-03 — RubyLLM 适配器与依赖兼容性
+
+FR-06、FR-07、NFR-03。保留单参数聊天解析器，允许宿主用交互内容复核归属。保留工具调用的两个 ID，单一组件直接传递属性约束。更新 RubyLLM 和测试依赖，旧 Rails 7.2 仍可安装但存在未修复公告，兼容测试改用 8.0.5.2。参阅 RubyLLM 集成指南和公开契约。
+
+在整体验收中，分别用 adapter 和 ruby_llm20 的 Gemfile 运行 `bundle exec rake test:adapter`，两组各通过 14 个测试、100 个断言。检查同一会话中的选择及第四次请求被拒绝的行为。未调用付费服务。实测仍需模型和预算授权。
+
 ### WORK-20261214-02 — 为独立 worker 保留待投递交互
 
 FR-06、DELTA-009。宿主显式启用 `record_pending_without_adapter` 后，未加载适配器的 web 进程可以为 worker 记录 pending。默认 skipped 行为、授权与数据表保持不变。安装模板、配置、续接指南和公开契约已同步。

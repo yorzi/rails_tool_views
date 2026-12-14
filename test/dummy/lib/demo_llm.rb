@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 # The agent demo: a real RubyLLM chat that presents a component through the
 # PresentUI tool and continues through the Continuation adapter. Loaded only
-# when the bundle has RubyLLM 2.0 or later; bin/demo uses gemfiles/adapter.gemfile.
+# when the bundle has RubyLLM 2.0 or later; bin/demo-workbench uses the adapter bundle.
 module DemoLLM
   MODEL = "gpt-4.1-mini"
   INSTRUCTIONS = "You help a Rails user choose a workflow. When a choice helps, call present_ui with the " \
@@ -81,8 +81,8 @@ module DemoLLM
 
   # Persists the messages one turn adds after the turn completes. A failed turn
   # adds no messages, so it can be retried from the same transcript. A view that
-  # PresentUI saved before a later request failed stays saved; the scripted
-  # retry reuses it through its call ID, but a live model's new ID presents another.
+  # PresentUI saved before a later request failed stays saved. Replaying the same SDK
+  # invocation reuses it. A newly issued tool call can present another Surface.
   Turn = Struct.new(:conversation, :chat) do
     def ask(content)
       known = chat.messages.length
@@ -90,7 +90,7 @@ module DemoLLM
       DemoChatMessage.transaction do
         chat.messages.drop(known).each do |message|
           conversation.messages.create!(role: message.role.to_s, content: message.content&.to_s, tool_call_id: message.tool_call_id,
-            tool_calls: message.tool_calls&.to_h { |id, call| [id, { "name" => call.name, "arguments" => call.arguments }] })
+            tool_calls: message.tool_calls&.to_h { |id, call| [id, call.to_h.stringify_keys.except("id")] })
         end
       end
       reply
@@ -127,7 +127,7 @@ module DemoLLM
     chat.with_instructions(INSTRUCTIONS)
     conversation.messages.each do |message|
       calls = message.tool_calls&.to_h do |id, call|
-        [id, RubyLLM::ToolCall.new(id: id, name: call.fetch("name"), arguments: call.fetch("arguments"))]
+        [id, RubyLLM::ToolCall.new(id: id, **call.symbolize_keys)]
       end
       chat.add_message(role: message.role.to_sym, content: message.content, tool_call_id: message.tool_call_id, tool_calls: calls)
     end

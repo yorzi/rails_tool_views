@@ -58,8 +58,8 @@ class BrowserTest < ActiveSupport::TestCase
     begin
       capture_browser(passed? ? "passed" : "failed") unless @browser_captured
     ensure
-      Capybara.reset_sessions!
       Capybara.current_session.driver.quit
+      Capybara.reset_sessions!
     end
   end
 

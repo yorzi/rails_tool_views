@@ -121,7 +121,7 @@ The RubyLLM adapter, loaded with `require "rails_tool_views/adapters/ruby_llm"`,
 
 ## Supported Versions
 
-Ruby 3.3 and 4.0 are tested, with Rails 7.2 and 8.1. The gemspec admits Rails releases from 7.2 up to, but not including, 9; versions between the tested lines are untested. SQLite and PostgreSQL 17 are supported and run in CI.
+Use a maintained Rails 8.1 release for deployment. CI runs Ruby 3.3 and 4.0 with Rails 8.1 and checks Ruby 3.3 with Rails 8.0 for compatibility. The gemspec still allows Rails 7.2 through 8.x. Rails 7.2 has unresolved advisories and no longer runs in CI. Both 7.2 and 8.0 are outside the [Rails security support window](https://rubyonrails.org/maintenance). SQLite and PostgreSQL 17 are supported and run in CI.
 
 MySQL is not supported. The migration fits utf8mb4 index limits, but no real MySQL migration or concurrency run backs a support claim. See [Production Boundaries]({% link _advanced/production.md %}#choose-a-database-and-integration).
 

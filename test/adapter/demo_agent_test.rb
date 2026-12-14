@@ -36,10 +36,14 @@ class DemoAgentTest < ActionDispatch::IntegrationTest
     assert_equal %w[user assistant tool assistant], roles(conversation)
     surface = RailsToolViews::Surface.sole
     assert_equal conversation.context_ref, surface.context_ref
-    assert_equal({ "adapter" => "ruby_llm", "call_id" => "call_demo_2" }, RailsToolViews::Presentation.sole.slice(:adapter, :call_id))
+    assert_equal({ "adapter" => "ruby_llm", "call_id" => conversation.messages.find_by!(role: "tool").tool_call_id }, RailsToolViews::Presentation.sole.slice(:adapter, :call_id))
     get "/agent"
     assert_includes response.body, surface.dom_id
-    choose(surface, "compare")
+    continued = requests { choose(surface, "compare") }
+    history = continued.first.fetch("messages")
+    provider_call = history.find { |message| message["tool_calls"].present? }.fetch("tool_calls").sole.fetch("id")
+    assert_equal "call_demo_2", provider_call
+    assert_equal provider_call, history.find { |message| message["role"] == "tool" }.fetch("tool_call_id")
     assert_redirected_to "http://www.example.com/agent"
     interaction = RailsToolViews::AgentInteraction.sole
     assert_equal "completed", interaction.status

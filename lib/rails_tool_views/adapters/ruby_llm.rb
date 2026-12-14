@@ -28,9 +28,10 @@ module RailsToolViews
         end
         # Returns the bounded schema presented to the provider.
         def parameters_schema
+          schemas = @components.map { |component| component.schema.json }.uniq
           { "type" => "object", "additionalProperties" => false, "required" => %w[component props],
             "properties" => { "component" => { "type" => "string", "enum" => @components.map(&:key) },
-              "props" => { "anyOf" => @components.map { |component| component.schema.json }.uniq } } }
+              "props" => (schemas.one? ? schemas.first : { "anyOf" => schemas }) } }
         end
         # Presents a component using a real RubyLLM ToolCall; returns an acknowledgment or rejection.
         def execute(component:, props:, tool_call: nil)
@@ -64,11 +65,14 @@ module RailsToolViews
         # Accepts authorized chat resolution and durable host delivery deduplication.
         def initialize(chat_resolver:, delivery:)
           @chat_resolver, @delivery = chat_resolver, delivery
+          callable = chat_resolver.respond_to?(:parameters) ? chat_resolver : chat_resolver.method(:call)
+          @accepts_payload = callable.parameters.count { |kind, _| %i[req opt].include?(kind) } >= 2
         end
         # Starts a user turn within the host delivery deduplication block.
         def call(payload, delivery_key:)
           @delivery.call(delivery_key) do
-            chat = @chat_resolver.call(payload.fetch("context_ref"))
+            context = payload.fetch("context_ref")
+            chat = @accepts_payload ? @chat_resolver.call(context, payload) : @chat_resolver.call(context)
             chat.ask(JSON.generate(payload))
           end
         end

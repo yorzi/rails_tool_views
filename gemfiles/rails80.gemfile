@@ -1,0 +1,2 @@
+ENV["RAILS_VERSION"] = "8.0.5.2"
+eval_gemfile "../Gemfile"

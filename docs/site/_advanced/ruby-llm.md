@@ -54,7 +54,7 @@ chat.with_tools(RailsToolViews::Adapters::RubyLLM::PresentUI.new(
 chat.ask("Help me choose the next step")
 ```
 
-The model sees one tool. Its `component` argument is an enum of the catalog, and its `props` argument accepts any catalog schema. The schema goes to the provider as declared, without strict mode. A model can still pair a component with another component's props, so the server validates the selected component again and returns `INVALID_PROPS` to the model instead of saving.
+The model sees one tool. Its `component` argument is an enum of the catalog, and its `props` argument accepts any catalog schema. For a single props schema, the tool sends it directly. The schema goes to the provider as declared, without strict mode. A model can still pair a component with another component's props, so the server validates the selected component again and returns `INVALID_PROPS` to the model instead of saving.
 
 Treat props from a model as untrusted input. The closed schema bounds their shape, and your action policies decide which values a user can submit. If a model invents an option, the view can display it, but your policy rejects choosing it.
 
@@ -73,29 +73,18 @@ The tool returns `{ status: "presented", surface_id:, revision: }` to the model.
 Return `agent: true` from the action handler. Then make the agent adapter a callable that finds the chat from the payload, checks its owner, and hands the turn to `Continuation`:
 
 ```ruby
-RailsToolViews.configuration.agent_adapter = ->(payload, delivery_key:) {
-  conversation = Conversation.find_by!(context_ref: payload.fetch("context_ref"))
-  surface = RailsToolViews::Surface.find(payload.fetch("surface_id"))
-  unless conversation.owned_by?(actor: surface.actor_ref, tenant: surface.tenant_ref)
-    raise RailsToolViews::Error.new("NOT_ALLOWED", status: 403)
-  end
-  RailsToolViews::Adapters::RubyLLM::Continuation.new(
-    chat_resolver: ->(context_ref) {
-      conversation.chat.with_tools(RailsToolViews::Adapters::RubyLLM::PresentUI.new(
-        keys: [:choice_card], scope: conversation.owner_scope, context: context_ref))
-    },
-    delivery: ->(key, &deliver) {
-      DeliveryReceipt.transaction do
-        next if DeliveryReceipt.exists?(delivery_key: key)
-        deliver.call
-        DeliveryReceipt.create!(delivery_key: key)
-      end
-    }
-  ).call(payload, delivery_key: delivery_key)
-}
+RailsToolViews.configuration.agent_adapter = RailsToolViews::Adapters::RubyLLM::Continuation.new(
+  chat_resolver: ->(context_ref, payload) {
+    surface = RailsToolViews::Surface.find(payload.fetch("surface_id"))
+    conversation = Conversation.find_by!(context_ref: context_ref,
+      actor_ref: surface.actor_ref, tenant_ref: surface.tenant_ref)
+    conversation.chat.with_tools(RailsToolViews::Adapters::RubyLLM::PresentUI.new(
+      keys: [:choice_card], scope: conversation.owner_scope, context: context_ref))
+  },
+  delivery: ->(key, &turn) { HostDelivery.run_once(key, &turn) })
 ```
 
-`Conversation` and `DeliveryReceipt` are host models. Resolve the chat's owner from your own records, never from the payload. The resolver attaches `PresentUI` again, scoped to that owner, so the model can present another view while it answers. `Continuation` sends the payload as a new user turn with `Chat#ask`. A chat with unanswered tool calls raises `RubyLLM::PendingToolCallsError`, and the delivery fails until that round finishes.
+`Conversation` and `HostDelivery` belong to the host. A one-argument resolver continues to receive only the context reference. Declare a second positional parameter to receive the interaction payload. Resolve the chat's owner from your own records, never from the payload. The resolver attaches `PresentUI` again, scoped to that owner, so the model can present another view while it answers. `Continuation` sends the payload as a new user turn with `Chat#ask`. A chat with unanswered tool calls raises `RubyLLM::PendingToolCallsError`, and the delivery fails until that round finishes.
 
 The delivery callable owns deduplication. When the transcript and the receipt commit together, a retried delivery cannot add a second reply, although the model may be asked again after a crash. With `auto_deliver`, the follow-up runs inside the action request; for a live model, set `auto_deliver = false` and deliver from a job as [Agent Continuation]({% link _advanced/continuation.md %}) shows.
 
