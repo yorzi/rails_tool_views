@@ -14,6 +14,10 @@ FR-06、DELTA-009。宿主显式启用 `record_pending_without_adapter` 后，�
 
 复核时运行 `bundle exec ruby test/runtime_test.rb`，检查缺少适配器时交互仍待处理，重复投递只执行一次。整体验收中三组核心各通过 152 个测试、1,309 个断言。队列与提交后的调度仍由宿主管理。
 
+### WORK-20261203-01 — 1.1.0 离线候选
+
+独立宿主使用 RubyLLM 2.2.3 的持久化聊天，验证组件呈现、身份与租户边界、回执去重和回复审阅。适配器兼容 2.0.0；宿主可选择将无 adapter 的投递留给 worker。修复了独立宿主加载 Turbo 时的依赖入口。运行 `bin/demo` 体验；工作台保留在 `bin/demo-workbench`。各项证据及尚未满足的 Rails 7.2 公告、provider、独立审核和外部试用条件见[候选验收](../evidence/V1_1_CANDIDATE.md)。
+
 ### WORK-20261111-01 — 独立 Rails 宿主与 esbuild 接入
 
 - DEP-010（IMPLEMENTATION_BUG）。缺少 `ApplicationController` 或配置的父类不支持 HTML 时，抛出带配置指引的 `ArgumentError`。宿主仍显式选择父类，以保留已有认证过滤器。DEP-011（FR-08 接入文档）。Getting Started 用 esbuild alias 从 Bundler 选中的 gem 路径解析现有 factory。

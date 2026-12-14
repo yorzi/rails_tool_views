@@ -12,3 +12,8 @@
 !.env.example
 .DS_Store
 /drafts/
+/examples/demo/.bundle/
+/examples/demo/log/
+/examples/demo/storage/
+/examples/demo/tmp/
+/examples/demo/public/assets/

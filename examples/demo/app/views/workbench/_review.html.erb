@@ -1,0 +1,9 @@
+<% if state["reviewed"] %>
+  <h3>Confirmed reply</h3><p><%= state.fetch("body") %></p>
+<% else %>
+  <%= rails_tool_views_action_form(surface, :confirm) do |form| %>
+    <%= form.label :draft, "Reply to the customer" %>
+    <%= form.text_area :draft, value: error.is_a?(RailsToolViews::ValidationError) ? error.values.fetch("draft", props.fetch("draft")) : props.fetch("draft"), required: true, maxlength: 1000, rows: 3 %>
+    <%= form.submit "Confirm review" %>
+  <% end %>
+<% end %>

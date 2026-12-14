@@ -50,6 +50,22 @@ jobs:
           bundler-cache: true
       - run: bundle exec rake test:adapter
       - run: DOCS_ADAPTER=1 bundle exec ruby scripts/docs_examples.rb
+  standalone-demo:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: examples/demo
+      - run: RAILS_ENV=test bundle exec bin/rails db:prepare
+      - run: bundle exec bin/rails test
+      - run: bundle exec bin/rails test:system
+      - run: bundle exec ruby ../../scripts/demo_package_smoke.rb
   postgres:
     runs-on: ubuntu-latest
     services:

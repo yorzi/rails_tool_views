@@ -1,9 +1,7 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")/.."
-# The agent chat page needs RubyLLM, so the demo runs on the adapter bundle.
-# The rest of the demo also runs under the core Gemfile.
-export BUNDLE_GEMFILE="${BUNDLE_GEMFILE:-$PWD/gemfiles/adapter.gemfile}"
+cd "$(dirname "$0")/../examples/demo"
+export BUNDLE_GEMFILE="$PWD/Gemfile"
 bundle check >/dev/null || bundle install
-bundle exec rake demo:prepare
-exec bundle exec ruby test/dummy/bin/rails server -b 127.0.0.1 -p "${PORT:-3100}"
+bundle exec bin/rails db:prepare
+exec bundle exec bin/rails server -b 127.0.0.1 -p "${PORT:-3100}"

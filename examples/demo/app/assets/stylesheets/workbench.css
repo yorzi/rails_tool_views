@@ -1,0 +1,9 @@
+body { margin: 0; color: #192c35; background: #f7f8f6; font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 44rem; margin: auto; padding: 2rem 1rem; }
+h1, h2 { line-height: 1.2; }
+section { background: white; border: 1px solid #cad3d2; padding: 1rem; margin-block: 1rem; border-radius: .4rem; }
+form { margin-block: .5rem; }
+button, input, select, textarea { font: inherit; }
+button, input[type=submit] { padding: .35rem .7rem; cursor: pointer; }
+textarea { box-sizing: border-box; display: block; width: 100%; }
+:focus-visible { outline: 3px solid #175791; outline-offset: 2px; }

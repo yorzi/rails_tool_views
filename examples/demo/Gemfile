@@ -1,0 +1,17 @@
+source "https://rubygems.org"
+
+gem "rails_tool_views", path: "../.."
+gem "rails", "~> 8.1.4"
+gem "ruby_llm", "2.2.3"
+gem "sqlite3", "~> 2.0"
+gem "propshaft"
+gem "importmap-rails"
+gem "stimulus-rails"
+gem "view_component", "~> 4.0"
+gem "puma"
+gem "rackup"
+gem "minitest", "~> 5.0", group: :test
+group :test do
+  gem "capybara", "~> 3.40"
+  gem "selenium-webdriver", "~> 4.0"
+end

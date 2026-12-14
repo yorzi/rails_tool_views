@@ -9,7 +9,7 @@ bundle install
 bin/check
 ```
 
-The adapter checks and `bin/demo` run on `gemfiles/adapter.gemfile`, which adds RubyLLM. `bin/demo` installs it; for `bin/check`, run `BUNDLE_GEMFILE=gemfiles/adapter.gemfile bundle install` once. CI also runs the adapter suite on `gemfiles/ruby_llm20.gemfile`, the lowest RubyLLM the adapter accepts. Code that needs RubyLLM stays out of the core: the demo keeps it in `test/dummy/lib/demo_llm.rb` and loads it only when the bundle has RubyLLM.
+The adapter checks and `bin/demo-workbench` run on `gemfiles/adapter.gemfile`, which adds RubyLLM. `bin/demo-workbench` installs it; for `bin/check`, install both the adapter bundle and the standalone demo bundle first. CI also runs the adapter suite on `gemfiles/ruby_llm20.gemfile`, the lowest RubyLLM the adapter accepts. Code that needs RubyLLM stays out of the core: the demo keeps it in `test/dummy/lib/demo_llm.rb` and loads it only when the bundle has RubyLLM.
 
 For browser changes, install `BUNDLE_GEMFILE=gemfiles/browser.gemfile bundle install` and run `bin/check --browser`. Chrome is required; Selenium manages its driver. Fixture screenshots are written under `tmp/browser/`. Follow [the agent verification loop](docs/operations/03_AGENT_VALIDATION.md) for browser review and isolated installation.
 
@@ -29,4 +29,6 @@ Include Ruby, Rails and adapter versions, reproduction steps, and an anonymized 
 
 Contributions use the project's [MIT license](LICENSE.txt).
 
-`bundle exec ruby scripts/upgrade_smoke.rb` exercises the immutable `v0.2.0` runtime and the working runtime in separate processes against a disposable database. Fetch tags first. It verifies the standard existing-host migration task, saved payloads and receipts, correlation, uncertainty backfill, rollback refusal and business preservation. It runs in each core CI combination and `bin/check`. Run suites sharing `test/dummy/storage/test.sqlite3` sequentially.
+`bundle exec ruby scripts/upgrade_smoke.rb` exercises every released runtime from `v0.1.0` through `v1.0.2` and the working runtime in separate processes against a disposable database. Fetch tags first. It verifies the standard existing-host migration task, saved payloads and receipts, correlation, uncertainty backfill, rollback refusal and business preservation. It runs in each core CI combination and `bin/check`. Run suites sharing `test/dummy/storage/test.sqlite3` sequentially.
+
+The standalone `bin/demo` launcher uses `examples/demo/Gemfile`. Run its integration checks with `cd examples/demo && RAILS_ENV=test bin/rails db:prepare && bin/rails test`.

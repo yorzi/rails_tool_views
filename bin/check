@@ -6,6 +6,13 @@ BUNDLE_GEMFILE=gemfiles/adapter.gemfile bundle exec rake test:adapter
 bundle exec ruby scripts/package_smoke.rb
 bundle exec ruby scripts/upgrade_smoke.rb
 bundle exec ruby scripts/docs_examples.rb
+(
+  cd examples/demo
+  export BUNDLE_GEMFILE="$PWD/Gemfile"
+  RAILS_ENV=test bundle exec bin/rails db:prepare
+  bundle exec bin/rails test
+)
 if [ "${1:-}" = "--browser" ]; then
   bin/check-browser
+  (cd examples/demo && BUNDLE_GEMFILE="$PWD/Gemfile" bundle exec bin/rails test:system)
 fi

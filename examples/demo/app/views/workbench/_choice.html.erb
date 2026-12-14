@@ -1,0 +1,5 @@
+<h3>Review priority</h3>
+<p>Current priority: <%= state.fetch("priority", "unselected") %></p>
+<% %w[normal urgent].each do |priority| %>
+  <%= rails_tool_views_action_button(surface, :select, "Choose #{priority}", arguments: { priority: priority }) %>
+<% end %>

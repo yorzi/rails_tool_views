@@ -24,7 +24,7 @@ From this checkout:
 bin/demo
 ```
 
-Open http://127.0.0.1:3100 and stop with Ctrl-C. The demo covers choices, customer forms, support, content review and an agent chat that runs RubyLLM's real tool loop, all on offline fixtures. See the [walkthrough](https://rails-tool-views.wangyaodi.com/demo/).
+Open http://127.0.0.1:3100 to review a reply in a persisted RubyLLM chat. Try both component renderers, retry a failed follow-up, and switch to the team lead to queue the confirmed reply locally. The demo runs offline. Use `bin/demo-workbench` for the original customer, ticket and lifecycle examples. See the [walkthrough](https://rails-tool-views.wangyaodi.com/demo/).
 
 ## Contribute
 

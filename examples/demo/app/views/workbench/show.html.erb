@@ -1,0 +1,41 @@
+<h1>Invoice reply review</h1>
+<p>A customer needs a replacement invoice. Review the scripted assistant’s draft, then switch to the team lead to queue the confirmed reply locally.</p>
+<%= form_with url: identity_path do |f| %>
+  <%= f.label :persona, "Demo role" %><%= f.select :persona, %w[reviewer lead], selected: persona %>
+  <%= f.label :team, "Team" %><%= f.select :team, %w[North South], selected: team %>
+  <%= f.submit "Switch identity" %>
+<% end %>
+
+<% if persona == "reviewer" %>
+  <section>
+    <h2>Component playground</h2>
+    <%= button_to "Present partial", playground_path, params: { renderer: "partial" } %>
+    <%= button_to "Present ViewComponent", playground_path, params: { renderer: "component" } %>
+    <%= rails_tool_views_surface(@playground, scope: demo_scope) if @playground %>
+  </section>
+  <section>
+    <h2>Persisted chat</h2>
+    <% if @recent_chats.many? %>
+      <nav aria-label="Recent reviews">
+        <% @recent_chats.each do |chat| %><%= link_to "Review #{chat.id}", root_path(chat_id: chat.id) %><% end %>
+      </nav>
+    <% end %>
+    <%= form_with url: reviews_path do |f| %>
+      <%= f.label :simulate_failure do %><%= f.check_box :simulate_failure %> Fail the first follow-up to exercise retry<% end %>
+      <%= f.submit "Request a draft" %>
+    <% end %>
+    <% if @chat %>
+      <% @chat.messages.where(role: %w[user assistant]).order(:id).each do |message| %>
+        <% if message.content.present? %><p><strong><%= message.role.capitalize %></strong> · <%= message.content.start_with?('{"type":"agent_interaction"') ? "Review confirmed" : message.content %></p><% end %>
+      <% end %>
+      <% @cards.each do |card| %><%= rails_tool_views_surface(card, scope: demo_scope) %><% end %>
+      <%= link_to "Refresh transcript", root_path(chat_id: @chat.id) %>
+    <% end %>
+  </section>
+<% end %>
+<% if (draft = @chat&.reply_draft) %>
+  <section><h2>Reviewed reply</h2><p><%= draft.body %></p>
+    <% if OutboxEntry.exists?(reply_draft_id: draft.id) %><p>Queued in the local outbox.</p>
+    <% elsif persona == "lead" %><%= button_to "Queue reply locally", queue_draft_path(draft) %><% end %>
+  </section>
+<% end %>

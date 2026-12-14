@@ -39,3 +39,7 @@ WORK-20261019-02：purge_closed 先限定 scope/cutoff/deadline 与 batch，再�
 claim（Surface→interaction lock，attempts+1）→ 提交 → adapter（无外层事务）→ 按 id/status/attempts 条件确认。仅当前 attempt 的成功/失败发终态通知；旧回调只读回当前结果，不覆盖新 claim。host job 从可信 staff 重新解析 scope；进程在业务 effect/receipt commit 后退出时，租约到期重试同一 key，由 host receipt 避免第二次 effect。uncertain 仍保护清理，不凭 fence 推断旧 worker 停止。
 
 动作反馈：handler返回state/可选notice → 事务校验/保存state与精确回执（含notice）→ action.executed(replayed:false)；命中回执跳过handler并发送replayed:true。JSON返回notice，Turbo在既有status显示；HTML303将notice经scope绑定flash交给下一页helper消费。刷新只读Surface state，无旧notice；旧state.message仍持久显示。notice/参数/props不进入通知。
+
+## 1.1 分离投递进程
+
+宿主选择 `record_pending_without_adapter = true` 后，web 在动作事务内记录 pending。队列由宿主管理，提交后通知 worker；worker 用当前身份重新授权再投递，缺失 adapter 时保留 pending。默认路径仍为 skipped。独立 demo 使用同步离线回调；持久化聊天和本地回执在同一事务内提交。

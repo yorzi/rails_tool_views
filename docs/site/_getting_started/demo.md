@@ -18,15 +18,25 @@ After reading this guide, you will know:
 * Watch a RubyLLM chat present a view and continue from your choice.
 * Inspect continuation failure without contacting a provider.
 
-## Start the workbench
-
-From the repository root, run:
+## Start the standalone demo
 
 ```sh
 bin/demo
 ```
 
-The first run installs the demo bundle from `gemfiles/adapter.gemfile`, which adds RubyLLM to the core dependencies. Open `http://127.0.0.1:3100`. The server binds to loopback. Use `Ctrl-C` to stop it when finished. The default local SQLite database preserves completed work across restarts. If the port is occupied, run `PORT=3197 bin/demo` and open `http://127.0.0.1:3197`.
+Open `http://127.0.0.1:3100`. Try the Partial and ViewComponent, request an invoice reply, edit it, and confirm. Refresh to see the persisted user and assistant turns. Switch to the lead in the same team to queue the reply in the local outbox. Select **Fail the first follow-up** before asking for another draft to exercise retry. Each browser session owns its workspace.
+
+The application in `examples/demo` has an independent Gemfile and SQLite database. It uses RubyLLM's generated chat and message models. A scripted transport supplies replies in process. Stop the server with Ctrl-C.
+
+## Start the workbench
+
+From the repository root, run:
+
+```sh
+bin/demo-workbench
+```
+
+The first run installs the demo bundle from `gemfiles/adapter.gemfile`, which adds RubyLLM to the core dependencies. Open `http://127.0.0.1:3100`. The server binds to loopback. Use `Ctrl-C` to stop it when finished. The default local SQLite database preserves completed work across restarts. If the port is occupied, run `PORT=3197 bin/demo-workbench` and open `http://127.0.0.1:3197`.
 
 The application uses deterministic fixtures. It does not send customer messages or call an AI provider. Synthetic identity switching is a testing aid, not production authentication.
 
@@ -46,7 +56,7 @@ Open **Agent chat** and ask for help, for example "Help me choose the next step"
 
 The chat is a real `RubyLLM::Chat`. RubyLLM renders the OpenAI Chat Completions request, parses the tool call, passes the `ToolCall` to `PresentUI` and runs the follow-up through `Continuation`. Only the network is replaced: an offline transport answers in the provider's format, so no API key is needed. Read [RubyLLM Integration]({% link _advanced/ruby-llm.md %}) for the same wiring in your host.
 
-To try a live OpenAI model with your own key, set `OPENAI_API_KEY` in your shell, then start the demo with `RAILS_TOOL_VIEWS_DEMO_LLM=openai bin/demo`. `RAILS_TOOL_VIEWS_DEMO_MODEL` chooses the model. The project does not test live mode, and each message and each follow-up is a paid request.
+To try a live OpenAI model with your own key, set `OPENAI_API_KEY` in your shell, then start the demo with `RAILS_TOOL_VIEWS_DEMO_LLM=openai bin/demo-workbench`. `RAILS_TOOL_VIEWS_DEMO_MODEL` chooses the model. The project does not test live mode, and each message and each follow-up is a paid request.
 
 ## Validate a customer
 
@@ -69,9 +79,9 @@ Acceptance locks that draft. **Start a new result draft** creates separate work 
 Stop the normal server, then run:
 
 ```sh
-TOOLVIEWS_DEMO_AGENT_FAILURE=1 bin/demo
+TOOLVIEWS_DEMO_AGENT_FAILURE=1 bin/demo-workbench
 ```
 
-Request a reply draft or regeneration. The action remains saved while follow-up fails. Stop the server, restart with `bin/demo`, reload and choose **Retry AI follow-up**. This verifies the local callback path, not a live provider.
+Request a reply draft or regeneration. The action remains saved while follow-up fails. Stop the server, restart with `bin/demo-workbench`, reload and choose **Retry AI follow-up**. This verifies the local callback path, not a live provider.
 
 For the underlying contract, read [Continuation]({% link _advanced/continuation.md %}).
