@@ -64,6 +64,8 @@ These classes and their documented readers are stable:
 | `Surface` | `id`, `actor_ref`, `tenant_ref`, `context_ref`, `component_key`, `component_digest`, `contract_version`, `props`, `state`, `revision`, `closed_at`, `abandoned_at`, `retain_until`, `purged_at`, `agent_interactions`, `dom_id`, `closed?`, `purged?`, `lifecycle_status`, `snapshot` |
 | `AgentInteraction` | `id`, `surface_id`, `surface`, `status`, `attempts`, `claimed_at`, `error_code`, `delivery_uncertain`, `delivery_key` |
 
+Set `Configuration#record_pending_without_adapter` to `true` to save a requested follow-up for a worker. Its default is `false`.
+
 A policy receives `Access#operation` as one of `:present`, `:read`, `:action`, `:discover`, `:close`, `:abandon`, `:purge` or `:reconcile`. An interaction's `status` is one of `pending`, `delivering`, `completed`, `failed`, `skipped` or `abandoned`. `Surface#lifecycle_status` is one of `active`, `closed`, `abandoned` or `purged`.
 
 ## Error Codes

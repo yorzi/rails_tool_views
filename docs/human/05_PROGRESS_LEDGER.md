@@ -2,6 +2,12 @@
 
 每个本仓库人工编写的 commit 都有一个新的 WORK 小节和匹配的 Work-ID trailer。此记录是审阅入口，不替代代码、测试或正式发布批准。
 
+### WORK-20261214-02 — 为独立 worker 保留待投递交互
+
+FR-06、DELTA-009。宿主显式启用 `record_pending_without_adapter` 后，未加载适配器的 web 进程可以为 worker 记录 pending。默认 skipped 行为、授权与数据表保持不变。安装模板、配置、续接指南和公开契约已同步。
+
+复核时运行 `bundle exec ruby test/runtime_test.rb`，检查缺少适配器时交互仍待处理，重复投递只执行一次。整体验收中三组核心各通过 152 个测试、1,309 个断言。队列与提交后的调度仍由宿主管理。
+
 ### WORK-20261111-01 — 独立 Rails 宿主与 esbuild 接入
 
 - DEP-010（IMPLEMENTATION_BUG）。缺少 `ApplicationController` 或配置的父类不支持 HTML 时，抛出带配置指引的 `ArgumentError`。宿主仍显式选择父类，以保留已有认证过滤器。DEP-011（FR-08 接入文档）。Getting Started 用 esbuild alias 从 Bundler 选中的 gem 路径解析现有 factory。

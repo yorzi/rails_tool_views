@@ -68,9 +68,10 @@ module RailsToolViews
         execution = ActionExecution.create!(surface: surface, actor_ref: scope.actor, action_key: definition.key,
           base_revision: base_revision, idempotency_key: idempotency_key, request_digest: request_digest, result: result)
         if transition.agent
+          pending = configuration.agent_adapter || configuration.record_pending_without_adapter
           interaction = AgentInteraction.create!(surface: surface, action_execution: execution,
             payload: { type: "agent_interaction", surface_id: surface.id, action: definition.key, values: arguments,
-              context_ref: surface.context_ref, revision: surface.revision }, status: configuration.agent_adapter ? "pending" : "skipped")
+              context_ref: surface.context_ref, revision: surface.revision }, status: pending ? "pending" : "skipped")
           result[:interaction_id] = interaction.id
           execution.update!(result: result)
         end

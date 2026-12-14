@@ -5,6 +5,9 @@ RailsToolViews.configure do |config|
   #   RailsToolViews::Scope.new(actor: controller.current_user.id.to_s,
   #     tenant: controller.current_account.id.to_s)
   # }
+  # For a host-owned delivery worker, enqueue after commit and enable both:
+  # config.record_pending_without_adapter = true
+  # config.auto_deliver = false
   # Mounted controllers inherit this host controller's filters and helpers.
   # config.parent_controller = "::ApplicationController"
 end

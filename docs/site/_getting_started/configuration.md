@@ -64,6 +64,7 @@ Limits bound payloads, nesting, catalogs, and accepted action throughput. They d
 | `max_catalog_components` | 20 | Bound an exposed component catalog |
 | `max_actions_per_minute` | 60 | Bound committed actions per Surface |
 | `agent_adapter` | `nil` | Host continuation callback |
+| `record_pending_without_adapter` | `false` | Save a requested follow-up for a separately configured worker |
 | `auto_deliver` | `true` | Controller attempts continuation after commit |
 | `delivery_lease` | 300 | Seconds before an unfinished delivery can be reclaimed |
 | `retention_policy` | `nil` | Authorize `purge_closed`; unset denies |

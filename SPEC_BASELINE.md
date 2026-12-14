@@ -78,3 +78,7 @@ Later on 2026-10-28, after the review and local checks, Andy explicitly authoriz
 ## 2026-10-30 consumer dependency findings and 1.0.2 release
 
 Andy asks to check the rails_tool_views findings recorded by the rails_ai_admin consumer (DEP-001 process-wide coexistence, DEP-006 installer duplicate mount), confirm which are real, address them and release 1.0.2. This authorizes reversible fixes, tests and documentation, the 1.0.2 version metadata and local release checks, local commits, pushing `main`, exact remote CI, the annotated `v1.0.2` tag, the existing OIDC publication and GitHub Release, versioned Pages verification and a delivery-record commit. It does not authorize provider calls, external contact or a public contract change. The pinned external Specs stay unchanged.
+
+## 2026-12-03 offline 1.1.0 preparation
+
+Andy requests a local 1.1.0 candidate, the latest stable RubyLLM, an enhanced independent demo and a decision on the four roadmap trade-offs. Andy explicitly selects offline verification with live OpenAI and Anthropic qualification deferred until before publication. DELTA-009 records the opt-in FR-06 extension. Release authorization and the pinned external specification are unchanged.

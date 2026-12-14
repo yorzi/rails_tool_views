@@ -55,3 +55,7 @@ Andy explicitly authorizes remote CI, release acceptance, documentation and publ
 ## DELTA-008 — owner exception: 1.0.0 without conditions 5 and 6
 
 2026-10-26; RELEASE_GATE_EXCEPTION, approved by Andy's explicit choice in this chat of "1.0.0 stable + exception" over `1.0.0.rc1` or holding the release. ROADMAP conditions 1 to 4 are met as RC1_READINESS records them (condition 2 on an engineering host, condition 3 locally, with exact remote CI required before the tag). Condition 5 (external setup trials, bespoke comparison, two weeks of non-dummy use) and condition 6's independent security review and formal baseline-gate disposition remain NOT_MET and are waived for 1.0.0 only. Advisories, licenses, private reporting, candidate CI, registry checksums and stable/next HTTPS from condition 6 still gate publication. No runtime, API, schema or dependency intent changes; the external pinned Specs are unchanged. Adoption and independent-review findings after 1.0.0 are handled as 1.x fixes or, if they require a contract change, a planned major.
+
+## DELTA-009 — 1.1 opt-in worker delivery
+
+Andy delegated the 1.1 design decisions on 2026-12-03. FR-06-AC-03 retains its default skipped outcome for a host without an adapter. A host can now explicitly request a pending interaction on a web tier that delegates delivery to a configured worker. The existing delivery, recovery, lease and reconciliation contracts apply. The pinned baseline and engine schema are unchanged.

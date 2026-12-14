@@ -271,12 +271,15 @@ module RailsToolViews
 
   # Process-local host hooks, request limits, and delivery settings.
   class Configuration
+    # Keep requested follow-ups pending on web tiers that delegate delivery to a worker.
+    attr_accessor :record_pending_without_adapter
     attr_accessor :scope_resolver, :agent_adapter, :max_payload_bytes, :max_depth, :max_catalog_components, :max_actions_per_minute, :auto_deliver,
       :parent_controller, :delivery_lease, :retention_policy, :reconciliation_policy
     # Initializes conservative request limits with no host identity or agent adapter.
     def initialize
       @max_payload_bytes, @max_depth, @max_catalog_components, @max_actions_per_minute = 32_768, 16, 20, 60
       @auto_deliver = true
+      @record_pending_without_adapter = false
       # Name the host controller that carries authentication; seconds before an unfinished delivery may be reclaimed.
       @parent_controller, @delivery_lease = "::ApplicationController", 300
     end

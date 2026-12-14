@@ -140,6 +140,20 @@ class RuntimeTest < ActiveSupport::TestCase
     assert_equal 2, surface.reload.revision
   end
 
+  test "a web tier can persist a requested follow-up for a separate worker" do
+    RailsToolViews.reset!
+    register_card(agent: true)
+    RailsToolViews.configuration.record_pending_without_adapter = true
+    interaction = RailsToolViews::AgentInteraction.find(act(present_card).fetch(:interaction_id))
+    assert_equal "pending", interaction.status
+    assert_error("AGENT_NOT_CONFIGURED") { RailsToolViews.deliver(interaction.id, scope: scope) }
+    keys = []
+    worker = ->(_payload, delivery_key:) { keys << delivery_key }
+    2.times { RailsToolViews.deliver(interaction.id, scope: scope, adapter: worker) }
+    assert_equal [interaction.delivery_key], keys
+    assert_equal "completed", interaction.reload.status
+  end
+
   test "no continuation adapter still commits selection" do
     RailsToolViews.reset!; register_card(agent: true)
     surface = present_card
