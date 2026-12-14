@@ -24,7 +24,7 @@ After reading this guide, you will know:
 bin/demo
 ```
 
-Open `http://127.0.0.1:3100`. Try the Partial and ViewComponent, request an invoice reply, edit it, and confirm. Refresh to see the persisted user and assistant turns. Switch to the lead in the same team to queue the reply in the local outbox. Select **Fail the first follow-up** before asking for another draft to exercise retry. Each browser session owns its workspace.
+Open `http://127.0.0.1:3100`. Request an invoice reply, edit it, and confirm. The chat above the card adds your confirmation and the assistant's answer. Reload to see the same persisted turns. Switch to the lead in the same team to queue any confirmed reply in the local outbox. The component playground presents the same choice as a Partial and as a ViewComponent. Select **Fail the first follow-up** before asking for another draft to exercise retry. Each browser session owns its workspace.
 
 The application in `examples/demo` has an independent Gemfile and SQLite database. It uses RubyLLM's generated chat and message models. A scripted transport supplies replies in process. Stop the server with Ctrl-C.
 

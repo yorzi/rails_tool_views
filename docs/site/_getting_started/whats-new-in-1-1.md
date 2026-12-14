@@ -21,7 +21,7 @@ After reading this guide, you will know:
 bin/demo
 ```
 
-Open the review page, request a draft, edit it, and confirm. Refresh the transcript to see the confirmation in the saved chat. Switch to the team lead to queue the reviewed reply. The [demo guide]({% link _getting_started/demo.md %}) also shows how to run the original workbench.
+Open the review page, request a draft, edit it, and confirm. The saved chat adds your confirmation and the assistant's answer. Switch to the team lead to queue the confirmed reply. The [demo guide]({% link _getting_started/demo.md %}) also shows how to run the original workbench.
 
 ## Deliver from a worker
 

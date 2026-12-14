@@ -2,18 +2,11 @@ class WorkbenchController < ApplicationController
   before_action :require_reviewer, only: [:create, :playground]
 
   def show
+    return @drafts = drafts.includes(:outbox_entry).order(id: :desc) if persona == "lead"
+
     @recent_chats = chats.order(id: :desc).limit(10)
     @chat = params[:chat_id].present? ? chats.find(params[:chat_id]) : @recent_chats.first
-    @cards = []
-    if persona == "reviewer"
-      if @chat
-        @chat.messages.where(role: "tool").order(:id).each do |message|
-          result = JSON.parse(message.content)
-          @cards << RailsToolViews.restore(result.fetch("surface_id"), scope: demo_scope) if result["status"] == "presented"
-        end
-      end
-      @playground = RailsToolViews::Surface.where(actor_ref: demo_scope.actor, tenant_ref: demo_scope.tenant, context_ref: "playground").order(:created_at, :id).last
-    end
+    @playground = RailsToolViews::Surface.where(actor_ref: demo_scope.actor, tenant_ref: demo_scope.tenant, context_ref: "playground").order(:created_at, :id).last
   end
 
   def switch
@@ -41,7 +34,7 @@ class WorkbenchController < ApplicationController
 
   def enqueue
     return head :forbidden unless persona == "lead"
-    draft = ReplyDraft.joins(:chat).where(chats: { tenant_ref: demo_scope.tenant }).find(params[:id])
+    draft = drafts.find(params[:id])
     OutboxEntry.create_or_find_by!(reply_draft_id: draft.id) { |entry| entry.body = draft.body }
     redirect_to root_path, status: :see_other
   end
@@ -50,6 +43,11 @@ class WorkbenchController < ApplicationController
 
   def chats
     Chat.where(tenant_ref: demo_scope.tenant)
+  end
+
+  # A lead reads the confirmed replies of one team, never its chats.
+  def drafts
+    ReplyDraft.joins(:chat).where(chats: { tenant_ref: demo_scope.tenant })
   end
 
   def require_reviewer

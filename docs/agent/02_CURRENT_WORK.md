@@ -5,7 +5,7 @@
 Andy asked for a review of this branch, fixes, a stronger demo, integration and E2E coverage, per-fix commits and a branch push. Tagging and publication are not authorized.
 
 - [x] WORK-20261214-04: split web/worker delivery over HTTP, the dead retry button, resolver detection and the host delivery guide.
-- [ ] WORK-20261214-05: standalone demo correctness: lead queue, changed contracts, field feedback, transcript refresh.
+- [x] WORK-20261214-05: standalone demo correctness: lead queue, changed contracts, field feedback, transcript refresh.
 - [ ] WORK-20261214-06: demo worker mode, layout and E2E coverage.
 - [ ] WORK-20261214-07: full matrix, candidate evidence and release readiness.
 

@@ -1,0 +1,30 @@
+<section>
+  <h2>Review a reply</h2>
+  <%= form_with url: reviews_path do |f| %>
+    <%= f.label :simulate_failure do %><%= f.check_box :simulate_failure %> Fail the first follow-up to exercise retry<% end %>
+    <%= f.submit "Request a draft" %>
+  <% end %>
+  <% if @recent_chats.many? %>
+    <nav aria-label="Recent reviews">
+      <% @recent_chats.each do |chat| %><%= link_to "Review #{chat.id}", root_path(chat_id: chat.id), "aria-current": ("page" if chat == @chat) %> <% end %>
+    </nav>
+  <% end %>
+  <% if @chat %>
+    <%# A card replaces itself when its action returns. The chat around it reloads once that request ends. %>
+    <div data-controller="transcript" data-action="turbo:submit-end->transcript#reload" data-transcript-url-value="<%= root_path(chat_id: @chat.id) %>">
+      <%= turbo_frame_tag "transcript", data: { transcript_target: "frame" } do %>
+        <% @chat.messages.where(role: %w[user assistant]).order(:id).each do |message| %>
+          <% if message.content.present? %><p><strong><%= message.role.capitalize %></strong> · <%= message.transcript_text %></p><% end %>
+        <% end %>
+      <% end %>
+      <% @chat.surfaces.each do |card| %><%= rails_tool_views_surface(card, scope: demo_scope) %><% end %>
+    </div>
+    <%= link_to "Refresh review", root_path(chat_id: @chat.id) %>
+  <% end %>
+</section>
+<section>
+  <h2>Component playground</h2>
+  <%= button_to "Present partial", playground_path, params: { renderer: "partial" } %>
+  <%= button_to "Present ViewComponent", playground_path, params: { renderer: "component" } %>
+  <%= rails_tool_views_surface(@playground, scope: demo_scope) if @playground %>
+</section>

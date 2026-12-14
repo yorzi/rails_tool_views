@@ -2,6 +2,12 @@
 
 每个本仓库人工编写的 commit 都有一个新的 WORK 小节和匹配的 Work-ID trailer。此记录是审阅入口，不替代代码、测试或正式发布批准。
 
+### WORK-20261214-05 — 独立 demo 的正确性修复
+
+FR-04、FR-05、FR-07、FR-08（IMPLEMENTATION_BUG，仅限示例宿主）。在浏览器中逐步操作并用失败测试复现了四个问题：审核员请求新草稿后，组长看不到此前已确认的回复，页面空白；组件契约变化后首页返回 500；空白回复提示“检查高亮字段”但没有字段提示；确认后聊天记录停留在旧内容。现在组长看到本团队全部已确认回复及空状态，单张卡片自行报告契约错误，字段错误与输入框关联，操作结束后只重载聊天 frame，卡片焦点保持不变。
+
+复核时在 `examples/demo` 运行 `bin/rails test`（6 / 71）和 `bin/rails test:system`（4 / 30，Chrome，含 360px、键盘、字段纠错与组长队列）。系统测试同步采用 Chrome 153+ 的失效节点映射，避免 CI 间歇失败。未改动 gem 代码、引擎迁移或依赖。
+
 ### WORK-20261214-04 — web/worker 分离投递的界面与文档
 
 FR-06、FR-07，DELTA-009 的后续修复（IMPLEMENTATION_BUG）。复核发现：web 进程不加载 adapter 时，worker 投递失败后页面仍显示 Retry AI follow-up，点击必得 503。现在仅在本进程配置了 adapter 时显示该按钮，JSON 重试接口与错误码不变。chat_resolver 的参数探测改为检查 `#call` 本身，避免把自带 `parameters` 方法的对象误判为 Proc。续接指南补充独立 worker 一节、待投递扫描任务和 `HostDelivery` 的完整示例。

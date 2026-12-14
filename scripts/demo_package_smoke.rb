@@ -35,9 +35,9 @@ Dir.mktmpdir("installed-review-demo") do |dir|
       run.call("-S", "bundle", "exec", "bin/rails", "runner", <<~'RUBY')
         expected = File.join(ENV.fetch("DEMO_GEMS"), "gems", "rails_tool_views-#{RailsToolViews::VERSION}")
         abort "Loaded a different gem" unless File.realpath(Gem.loaded_specs.fetch("rails_tool_views").full_gem_path) == File.realpath(expected)
-        chat = ReplyDraft.last.chat
+        entry = OutboxEntry.last or abort "Missing queued reply"
+        chat = entry.reply_draft.chat
         abort "Transcript was not restored" unless chat.messages.order(:id).last.content.include?("Review saved")
-        abort "Missing confirmed reply" unless OutboxEntry.exists?(reply_draft_id: chat.reply_draft.id)
         puts "INSTALLED_DEMO_RESTART_PASS"
       RUBY
     end

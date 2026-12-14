@@ -1,22 +1,6 @@
-ENV["RAILS_ENV"] = "test"
-require_relative "../config/environment"
-require "rails/test_help"
+require_relative "test_helper"
 
 class WorkbenchTest < ActionDispatch::IntegrationTest
-  # Delivery runs after commit and refuses a surrounding transaction.
-  self.use_transactional_tests = false
-
-  def switch(persona, team = "North")
-    post "/identity", params: { persona: persona, team: team }
-    assert_response :redirect
-  end
-
-  def act(card, action, args, key: SecureRandom.uuid, revision: 1)
-    post "/rails_tool_views/surfaces/#{card.id}/actions", as: :json,
-      params: { action_name: action, arguments: args, idempotency_key: key,
-                base_revision: revision, source_component: card.component_key }
-  end
-
   test "both Rails renderers save a choice and replay the same receipt" do
     %w[partial component].each do |renderer|
       post "/playground", params: { renderer: renderer }
@@ -36,11 +20,9 @@ class WorkbenchTest < ActionDispatch::IntegrationTest
   end
 
   test "review persists through failed delivery and retry and only the owning team lead queues it" do
-    post "/reviews", params: { simulate_failure: "1" }
+    chat, card = request_draft(simulate_failure: "1")
     follow_redirect!
     assert_select "textarea", text: /replacement invoice/
-    chat = Chat.find_by!(actor_ref: "reviewer", tenant_ref: "#{session[:workspace]}:North")
-    card = RailsToolViews::Surface.find(JSON.parse(chat.messages.find_by!(role: "tool").content).fetch("surface_id"))
     arguments = { draft: "The replacement invoice is available." }
     act(card, "confirm", { draft: " " })
     assert_response :unprocessable_entity
@@ -90,5 +72,58 @@ class WorkbenchTest < ActionDispatch::IntegrationTest
       assert_response :redirect
     end
     assert_equal arguments[:draft], OutboxEntry.where(reply_draft_id: draft.id).sole.body
+  end
+
+  test "the team lead can queue every confirmed reply after newer drafts exist" do
+    replies = ["The first invoice is ready.", "The second invoice is ready."].map do |body|
+      _chat, card = request_draft
+      act(card, "confirm", { draft: body })
+      assert_response :success
+      body
+    end
+    request_draft
+    switch("lead", "South")
+    get "/"
+    assert_select "p", text: /No confirmed replies/
+    replies.each { |body| refute_includes response.body, body }
+    switch("lead")
+    get "/"
+    replies.each { |body| assert_select "li", text: /#{body}/ }
+    assert_select "button", text: "Queue reply locally", count: 2
+    ReplyDraft.where(body: replies).last(2).each { |draft| post "/drafts/#{draft.id}/queue" }
+    get "/"
+    assert_select "button", text: "Queue reply locally", count: 0
+    assert_select "li", text: /Queued in the local outbox/, count: 2
+  end
+
+  test "an invalid reply explains the field and keeps the form" do
+    _chat, card = request_draft
+    post "/rails_tool_views/surfaces/#{card.id}/actions", headers: { "Accept" => "text/vnd.turbo-stream.html" },
+      params: { action_name: "confirm", arguments: { draft: "  " }, idempotency_key: SecureRandom.uuid, base_revision: 1 }
+    assert_response :unprocessable_entity
+    field = css_select("turbo-stream template textarea").sole
+    assert_equal "true", field["aria-invalid"]
+    assert_select "##{field["aria-describedby"]}", text: "Enter a reply before confirming."
+    assert_nil card.reload.state["reviewed"]
+  end
+
+  test "a saved card with a changed contract reports it and keeps the page usable" do
+    post "/playground", params: { renderer: "partial" }
+    _chat, card = request_draft
+    RailsToolViews::Surface.where(tenant_ref: card.tenant_ref).update_all(component_digest: "sha256:older-contract")
+    get "/"
+    assert_response :success
+    assert_select "[data-error-code=INCOMPATIBLE_COMPONENT]", count: 2
+    assert_select "input[value='Request a draft']"
+  end
+
+  test "only known roles and teams can be selected" do
+    [%w[admin North], %w[lead West]].each do |persona, team|
+      post "/identity", params: { persona: persona, team: team }
+      assert_response :unprocessable_entity
+    end
+    switch("lead")
+    post "/reviews"
+    assert_response :forbidden
   end
 end

@@ -1,0 +1,19 @@
+<section>
+  <h2>Confirmed replies</h2>
+  <% if @drafts.empty? %>
+    <p>No confirmed replies in the <%= team %> team yet. Switch to the reviewer, request a draft and confirm it.</p>
+  <% else %>
+    <ul>
+      <% @drafts.each do |draft| %>
+        <li>
+          <p><strong>Review <%= draft.chat_id %></strong> · <%= draft.body %></p>
+          <% if draft.outbox_entry %>
+            <p>Queued in the local outbox.</p>
+          <% else %>
+            <%= button_to "Queue reply locally", queue_draft_path(draft) %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

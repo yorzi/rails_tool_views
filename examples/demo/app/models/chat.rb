@@ -10,6 +10,14 @@ class Chat < ApplicationRecord
     "chat:#{id}"
   end
 
+  # The cards this chat presented, read from its persisted tool results. The
+  # view helper authorizes each one again, so a card that can no longer be shown
+  # reports its own error instead of breaking the page.
+  def surfaces
+    ids = messages.where(role: "tool").order(:id).filter_map { |message| JSON.parse(message.content)["surface_id"] }
+    RailsToolViews::Surface.where(id: ids, actor_ref: actor_ref, tenant_ref: tenant_ref).index_by(&:id).values_at(*ids).compact
+  end
+
   def prepare_review
     self.protocol = :chat_completions
     with_tools(RailsToolViews::Adapters::RubyLLM::PresentUI.new(keys: [:reply_review], scope: scope, context: context_ref))

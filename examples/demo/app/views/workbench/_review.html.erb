@@ -1,9 +1,14 @@
 <% if state["reviewed"] %>
   <h3>Confirmed reply</h3><p><%= state.fetch("body") %></p>
 <% else %>
+  <% feedback = error if error.is_a?(RailsToolViews::ValidationError) %>
+  <% message = feedback&.fields&.dig("draft") %>
+  <% message_id = "#{surface.dom_id}_draft_error" if message %>
   <%= rails_tool_views_action_form(surface, :confirm) do |form| %>
     <%= form.label :draft, "Reply to the customer" %>
-    <%= form.text_area :draft, value: error.is_a?(RailsToolViews::ValidationError) ? error.values.fetch("draft", props.fetch("draft")) : props.fetch("draft"), required: true, maxlength: 1000, rows: 3 %>
+    <%= form.text_area :draft, value: feedback ? feedback.values.fetch("draft", props.fetch("draft")) : props.fetch("draft"),
+      required: true, maxlength: 1000, rows: 3, "aria-invalid": (true if message), "aria-describedby": message_id %>
+    <% if message %><p id="<%= message_id %>" class="field-error"><%= message %></p><% end %>
     <%= form.submit "Confirm review" %>
   <% end %>
 <% end %>

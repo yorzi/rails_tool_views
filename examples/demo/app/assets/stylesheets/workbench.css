@@ -7,3 +7,5 @@ button, input, select, textarea { font: inherit; }
 button, input[type=submit] { padding: .35rem .7rem; cursor: pointer; }
 textarea { box-sizing: border-box; display: block; width: 100%; }
 :focus-visible { outline: 3px solid #175791; outline-offset: 2px; }
+.field-error { color: #9b2c17; margin: .25rem 0; }
+[aria-invalid=true] { border: 2px solid #9b2c17; }
