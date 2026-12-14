@@ -1,4 +1,4 @@
-require Rails.root.join("app/services/scripted_transport")
+require Rails.root.join("lib/scripted_transport")
 Faraday::Adapter.register_middleware(review_fixture: ScriptedTransport)
 RubyLLM.configure do |config|
   config.default_model = "gpt-4.1-mini"

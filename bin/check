@@ -9,7 +9,7 @@ bundle exec ruby scripts/docs_examples.rb
 (
   cd examples/demo
   export BUNDLE_GEMFILE="$PWD/Gemfile"
-  RAILS_ENV=test bundle exec bin/rails db:prepare
+  RAILS_ENV=test bundle exec bin/rails db:prepare zeitwerk:check
   bundle exec bin/rails test
 )
 if [ "${1:-}" = "--browser" ]; then

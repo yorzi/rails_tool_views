@@ -13,6 +13,7 @@ description: "Explore persistent components, host-owned workflows and a RubyLLM 
 After reading this guide, you will know:
 
 * Run and stop the local reference application.
+* Deliver a follow-up from a separate worker process.
 * Exercise successful actions, validation and role boundaries.
 * Close a view and watch cleanup become eligible.
 * Watch a RubyLLM chat present a view and continue from your choice.
@@ -26,7 +27,27 @@ bin/demo
 
 Open `http://127.0.0.1:3100`. Request an invoice reply, edit it, and confirm. The chat above the card adds your confirmation and the assistant's answer. Reload to see the same persisted turns. Switch to the lead in the same team to queue any confirmed reply in the local outbox. The component playground presents the same choice as a Partial and as a ViewComponent. Select **Fail the first follow-up** before asking for another draft to exercise retry. Each browser session owns its workspace.
 
-The application in `examples/demo` has an independent Gemfile and SQLite database. It uses RubyLLM's generated chat and message models. A scripted transport supplies replies in process. Stop the server with Ctrl-C.
+The application in `examples/demo` has an independent Gemfile and SQLite database. It uses RubyLLM's generated chat and message models. A scripted transport supplies replies in process. The saved records under the chat show the card's revision, the follow-up status, the delivery attempts and the host receipt. Stop the server with Ctrl-C.
+
+### Deliver from a worker
+
+In production, a web process often has no model credentials and a worker continues the chat. Start the demo that way:
+
+```sh
+DEMO_DELIVERY=worker bin/demo
+```
+
+Request a draft and confirm it. The card reports a pending follow-up, because this web process has no adapter. In another terminal, run the worker:
+
+```sh
+bin/demo-worker
+```
+
+It delivers every pending follow-up once and exits. Choose **Refresh review** to see the completed follow-up and the assistant's answer. Run the worker again and it finds nothing to deliver.
+
+To exercise recovery, select **Fail the first follow-up** before you request a draft. The first worker run fails, and the card offers no retry, because only a worker can deliver. Run `RETRY_FAILED=1 bin/demo-worker` to retry it.
+
+The web settings are in `examples/demo/config/initializers/rails_tool_views.rb` and the scan is in `examples/demo/app/services/follow_up_worker.rb`. Read [Agent Continuation]({% link _advanced/continuation.md %}#deliver-from-a-separate-worker) to run the same scan from your own jobs.
 
 ## Start the workbench
 

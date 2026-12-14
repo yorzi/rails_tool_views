@@ -31,4 +31,4 @@ Contributions use the project's [MIT license](LICENSE.txt).
 
 `bundle exec ruby scripts/upgrade_smoke.rb` exercises every released runtime from `v0.1.0` through `v1.0.2` and the working runtime in separate processes against a disposable database. Fetch tags first. It verifies the standard existing-host migration task, saved payloads and receipts, correlation, uncertainty backfill, rollback refusal and business preservation. It runs in each core CI combination and `bin/check`. Run suites sharing `test/dummy/storage/test.sqlite3` sequentially.
 
-The standalone `bin/demo` launcher uses `examples/demo/Gemfile`. Run its integration checks with `cd examples/demo && RAILS_ENV=test bin/rails db:prepare && bin/rails test`.
+The standalone `bin/demo` launcher uses `examples/demo/Gemfile`. Run its integration checks with `cd examples/demo && RAILS_ENV=test bin/rails db:prepare && bin/rails test`. Run `bin/rails test:system` there after you change the demo, `bin/demo` or `bin/demo-worker`.

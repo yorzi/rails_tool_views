@@ -25,7 +25,7 @@ Open the review page, request a draft, edit it, and confirm. The saved chat adds
 
 ## Deliver from a worker
 
-Set `record_pending_without_adapter = true` if only the worker loads your adapter. Set `auto_deliver = false` if the host schedules delivery. [Deliver from a Separate Worker]({% link _advanced/continuation.md %}#deliver-from-a-separate-worker) shows both settings, and the [host job example]({% link _advanced/continuation.md %}#run-a-host-job-after-commit) resolves current authority and finds pending work. Existing configurations keep their delivery behavior.
+Set `record_pending_without_adapter = true` if only the worker loads your adapter. Set `auto_deliver = false` if the host schedules delivery. [Deliver from a Separate Worker]({% link _advanced/continuation.md %}#deliver-from-a-separate-worker) shows both settings, and the [host job example]({% link _advanced/continuation.md %}#run-a-host-job-after-commit) resolves current authority and finds pending work. Run `DEMO_DELIVERY=worker bin/demo` and `bin/demo-worker` to see the two processes in the [demo]({% link _getting_started/demo.md %}#deliver-from-a-worker). Existing configurations keep their delivery behavior.
 
 ## Resolve the owner from the interaction
 

@@ -46,6 +46,8 @@ The view shows that its follow-up is pending, and the action returns HTTP 202. T
 
 If the worker's attempt fails, the saved view reports the failure without a **Retry AI follow-up** button, because this web process cannot deliver. Retry from the worker with `retry_failed: true`. A web process that has the adapter keeps the button.
 
+To watch both processes work, run the [demo with a worker]({% link _getting_started/demo.md %}#deliver-from-a-worker).
+
 ## Run a Host Job After Commit
 
 ```ruby

@@ -1,0 +1,24 @@
+<%# A card replaces itself when its action returns. The chat beside it reloads once that request ends. %>
+<div class="review" data-controller="transcript" data-action="turbo:submit-end->transcript#reload" data-transcript-url-value="<%= root_path(chat_id: chat.id) %>">
+  <%= turbo_frame_tag "transcript", data: { transcript_target: "frame" } do %>
+    <h3>Saved chat</h3>
+    <ol class="messages">
+      <% chat.messages.where(role: %w[user assistant]).order(:id).each do |message| %>
+        <% if message.content.present? %><li class="<%= message.role %>"><strong><%= message.role.capitalize %></strong> <%= message.transcript_text %></li><% end %>
+      <% end %>
+    </ol>
+    <% surfaces.each do |surface| %>
+      <% follow_up = surface.agent_interactions.order(:id).last %>
+      <dl aria-label="Saved records">
+        <div><dt>Card revision</dt><dd><%= surface.revision %></dd></div>
+        <div><dt>Follow-up</dt><dd><%= follow_up&.status || "not requested" %></dd></div>
+        <div><dt>Delivery attempts</dt><dd><%= follow_up&.attempts || 0 %></dd></div>
+        <div><dt>Host receipt</dt><dd><%= follow_up && DeliveryReceipt.exists?(delivery_key: follow_up.delivery_key) ? "saved" : "none" %></dd></div>
+      </dl>
+    <% end %>
+  <% end %>
+  <div>
+    <% surfaces.each do |surface| %><%= rails_tool_views_surface(surface, scope: demo_scope) %><% end %>
+    <%= link_to "Refresh review", root_path(chat_id: chat.id) %>
+  </div>
+</div>

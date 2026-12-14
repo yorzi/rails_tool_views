@@ -24,7 +24,7 @@ From this checkout:
 bin/demo
 ```
 
-Open http://127.0.0.1:3100 to review a reply in a persisted RubyLLM chat. Try both component renderers, retry a failed follow-up, and switch to the team lead to queue the confirmed reply locally. The demo runs offline. Use `bin/demo-workbench` for the original customer, ticket and lifecycle examples. See the [walkthrough](https://rails-tool-views.wangyaodi.com/demo/).
+Open http://127.0.0.1:3100 to review a reply in a persisted RubyLLM chat. Try both component renderers, retry a failed follow-up, and switch to the team lead to queue the confirmed reply locally. The demo runs offline. Start it with `DEMO_DELIVERY=worker` and run `bin/demo-worker` to deliver follow-ups from a second process. Use `bin/demo-workbench` for the original customer, ticket and lifecycle examples. See the [walkthrough](https://rails-tool-views.wangyaodi.com/demo/).
 
 ## Contribute
 

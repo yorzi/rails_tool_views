@@ -1,0 +1,8 @@
+#!/bin/sh
+# Deliver the follow-ups that DEMO_DELIVERY=worker bin/demo left pending, then exit.
+# RETRY_FAILED=1 also retries failed ones.
+set -eu
+cd "$(dirname "$0")/../examples/demo"
+export BUNDLE_GEMFILE="$PWD/Gemfile"
+bundle check >/dev/null || bundle install
+exec bundle exec bin/rails follow_ups:deliver

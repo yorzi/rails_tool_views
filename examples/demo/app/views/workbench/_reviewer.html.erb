@@ -1,8 +1,11 @@
 <section>
   <h2>Review a reply</h2>
-  <%= form_with url: reviews_path do |f| %>
-    <%= f.label :simulate_failure do %><%= f.check_box :simulate_failure %> Fail the first follow-up to exercise retry<% end %>
+  <%= form_with url: reviews_path, class: "toolbar" do |f| %>
     <%= f.submit "Request a draft" %>
+    <%= f.label :simulate_failure, class: "check" do %><%= f.check_box :simulate_failure %> Fail the first follow-up<% end %>
+  <% end %>
+  <% if worker_delivers? %>
+    <p class="hint">This web process has no agent adapter. After you confirm, run <code>bin/demo-worker</code> in another terminal, then refresh the review. To retry a failed follow-up, run <code>RETRY_FAILED=1 bin/demo-worker</code>.</p>
   <% end %>
   <% if @recent_chats.many? %>
     <nav aria-label="Recent reviews">
@@ -10,21 +13,17 @@
     </nav>
   <% end %>
   <% if @chat %>
-    <%# A card replaces itself when its action returns. The chat around it reloads once that request ends. %>
-    <div data-controller="transcript" data-action="turbo:submit-end->transcript#reload" data-transcript-url-value="<%= root_path(chat_id: @chat.id) %>">
-      <%= turbo_frame_tag "transcript", data: { transcript_target: "frame" } do %>
-        <% @chat.messages.where(role: %w[user assistant]).order(:id).each do |message| %>
-          <% if message.content.present? %><p><strong><%= message.role.capitalize %></strong> · <%= message.transcript_text %></p><% end %>
-        <% end %>
-      <% end %>
-      <% @chat.surfaces.each do |card| %><%= rails_tool_views_surface(card, scope: demo_scope) %><% end %>
-    </div>
-    <%= link_to "Refresh review", root_path(chat_id: @chat.id) %>
+    <%= render "chat", chat: @chat, surfaces: @chat.surfaces %>
+  <% else %>
+    <p class="empty">No reviews in the <%= team %> team yet. Request a draft to start the chat.</p>
   <% end %>
 </section>
 <section>
   <h2>Component playground</h2>
-  <%= button_to "Present partial", playground_path, params: { renderer: "partial" } %>
-  <%= button_to "Present ViewComponent", playground_path, params: { renderer: "component" } %>
+  <p>Present the same choice through either renderer. The saved view works without a model.</p>
+  <div class="toolbar">
+    <%= button_to "Present partial", playground_path, params: { renderer: "partial" }, class: "secondary" %>
+    <%= button_to "Present ViewComponent", playground_path, params: { renderer: "component" }, class: "secondary" %>
+  </div>
   <%= rails_tool_views_surface(@playground, scope: demo_scope) if @playground %>
 </section>

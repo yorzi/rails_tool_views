@@ -13,7 +13,7 @@ Dir.mktmpdir("installed-review-demo") do |dir|
   host = File.join(dir, "host")
   gems = File.join(dir, "gems")
   FileUtils.mkdir_p(host)
-  %w[app bin config db test config.ru Gemfile Gemfile.lock Rakefile].each do |entry|
+  %w[app bin config db lib test config.ru Gemfile Gemfile.lock Rakefile].each do |entry|
     FileUtils.cp_r(File.join(demo, entry), host)
   end
   archive = File.join(dir, spec.file_name)
@@ -31,7 +31,7 @@ Dir.mktmpdir("installed-review-demo") do |dir|
       run.call("-S", "gem", "install", archive, "--local", "--no-document", "--ignore-dependencies")
       run.call("-S", "bundle", "lock", "--local")
       run.call("-S", "bundle", "exec", "bin/rails", "db:prepare")
-      run.call("-S", "bundle", "exec", "bin/rails", "test", "test/workbench_test.rb")
+      run.call("-S", "bundle", "exec", "bin/rails", "test", "test/workbench_test.rb", "test/worker_delivery_test.rb")
       run.call("-S", "bundle", "exec", "bin/rails", "runner", <<~'RUBY')
         expected = File.join(ENV.fetch("DEMO_GEMS"), "gems", "rails_tool_views-#{RailsToolViews::VERSION}")
         abort "Loaded a different gem" unless File.realpath(Gem.loaded_specs.fetch("rails_tool_views").full_gem_path) == File.realpath(expected)

@@ -75,10 +75,18 @@ jobs:
           ruby-version: '3.3'
           bundler-cache: true
           working-directory: examples/demo
-      - run: RAILS_ENV=test bundle exec bin/rails db:prepare
+      - run: RAILS_ENV=test bundle exec bin/rails db:prepare zeitwerk:check
       - run: bundle exec bin/rails test
       - run: bundle exec bin/rails test:system
       - run: bundle exec ruby ../../scripts/demo_package_smoke.rb
+      - name: Keep failed demo screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-screenshots
+          path: examples/demo/tmp/screenshots/*.png
+          if-no-files-found: ignore
+          retention-days: 7
   postgres:
     runs-on: ubuntu-latest
     services:
