@@ -212,3 +212,7 @@ FR-02/03/04/05/06/07/08 LOCAL_PASS for the generated persisted-chat host, both r
 ## WORK-20261214-01 — dependency and release verification
 
 FR-08 / NFR-03 LOCAL_PASS on the refreshed [1.1.0 candidate](../evidence/V1_1_CANDIDATE.md). All nine current locks and the installed dependency set passed advisory checks. CI now covers 8.0.5.2 and 8.1.4.1. The historical 7.2 result is functional evidence only. FR-06 and FR-07 passed with both scripted provider protocols on both SDK versions. Live providers, remote CI and publication remain unverified.
+
+## WORK-20261214-04..07 — branch review, worker delivery and demo E2E
+
+FR-06/07 LOCAL_PASS for delivery split across processes: an action through the mounted controller without an adapter, delivery in a separate process, no duplicate on a second run, and no retry control that the web process cannot honor. FR-04/05/08 LOCAL_PASS for the standalone host: earlier confirmed replies stay reachable, one changed contract affects one card, field errors are associated with their input, and the real launchers pass a browser test through pending, delivered, failed, retried and restarted states. NFR-03 LOCAL_PASS on the [full matrix](../evidence/V1_1_CANDIDATE.md). Transports were scripted. Live providers, assistive-technology review and publication remain unverified.

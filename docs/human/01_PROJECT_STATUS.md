@@ -1,5 +1,7 @@
 # 项目状态
 
+2026-12-14（复核）：分支 `feat/rubyllm-1-1-host-integration` 的 1.1.0 候选复核完成，修复 web/worker 分离投递的无效重试按钮、resolver 探测和 demo 的四处缺陷。demo 增加双进程投递模式，`bin/demo` 与 `bin/demo-worker` 纳入端到端测试。本地全矩阵通过。公开版本仍为 1.0.2。待 owner 决定：两家模型实测、发布日期与 `released: true`、打 tag 与发布。见[候选验收](../evidence/V1_1_CANDIDATE.md)。
+
 2026-12-14，1.1.0 离线候选通过本地验证。主测试版本为 Rails 8.1.4.1，兼容测试从有未修复公告的 7.2 移至 8.0.5.2。Gem 仍允许安装在 7.2。九份锁文件和独立安装审计均通过。公开版本仍为 1.0.2。两家模型实测、正式元数据、远端 CI 和发布仍待完成。见[候选验收](../evidence/V1_1_CANDIDATE.md)。
 
 2026-12-03：1.1.0 离线候选已准备，公开版本仍是 1.0.2。独立 demo 使用 RubyLLM 2.2.3 的持久化聊天；1.1 的四项设计决定已记录。发布前仍需处理 Rails 7.2 兼容锁的上游公告、两家 provider 实测和精确远端 CI。见[候选验收](../evidence/V1_1_CANDIDATE.md)。

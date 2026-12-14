@@ -2,11 +2,15 @@
 
 Owner: Andy Wang. This is a Rails gem; applications run it inside their own Rails host. Public releases are on RubyGems, and static documentation is hosted on GitHub Pages at https://rails-tool-views.wangyaodi.com. No hosted application, worker or backup service is provided by this repository. See 02_RELEASE_CHECKLIST.md for gem/docs deployment and recovery.
 
-Run local demo with bin/demo; it binds 127.0.0.1:3100. Stop with Ctrl-C. PORT can change the port but not the loopback binding. Tests use storage/test.sqlite3; the demo uses storage/development.sqlite3. Both are ignored. To run either on PostgreSQL, set `BUNDLE_GEMFILE=gemfiles/postgres.gemfile` and a `DATABASE_URL` for an existing database. Never use the dummy session identity in production.
+Run the standalone demo with `bin/demo` and the original workbench with `bin/demo-workbench`. Both bind 127.0.0.1:3100, so run one at a time or set PORT for the other. Stop with Ctrl-C. PORT changes the port but not the loopback binding. The standalone demo keeps its databases in `examples/demo/storage/`.
+
+Worker exercise: start `DEMO_DELIVERY=worker bin/demo`, confirm a reply, then run `bin/demo-worker` in another terminal and refresh. The worker delivers pending follow-ups once and exits. A failed follow-up needs `RETRY_FAILED=1 bin/demo-worker`. Restart plain `bin/demo` to return to delivery in the request.
+
+The rest of this page covers the workbench in `test/dummy`. Tests use storage/test.sqlite3; the workbench uses storage/development.sqlite3. Both are ignored. To run either on PostgreSQL, set `BUNDLE_GEMFILE=gemfiles/postgres.gemfile` and a `DATABASE_URL` for an existing database. Never use the dummy session identity in production.
 
 V1 entry points: `/v1/customer`, `/v1/support`, `/v1/review`. Select a fixed fixture identity to inspect role/tenant boundaries. Existing fixture records are preserved by seeds; inactive staff are not reactivated. Use the new-draft buttons to start again after a completed customer or accepted artifact. Reply queueing writes only a local outbox, with no delivery worker. Tests exercise domain services; this is not a configured support system.
 
-Failure exercise: stop normal Puma, run `TOOLVIEWS_DEMO_AGENT_FAILURE=1 bin/demo`, explicitly request drafting/regeneration, then stop/restart normal `bin/demo` and retry the visible failed follow-up. The flag is a non-secret local fixture setting. Do not run two servers on the same database/port. Never leave either process running after the task. V1 continuation writes output and its host receipt together; do not delete receipts while retries can still occur.
+Failure exercise: stop normal Puma, run `TOOLVIEWS_DEMO_AGENT_FAILURE=1 bin/demo-workbench`, explicitly request drafting/regeneration, then stop/restart normal `bin/demo-workbench` and retry the visible failed follow-up. The flag is a non-secret local fixture setting. Do not run two servers on the same database/port. Never leave either process running after the task. V1 continuation writes output and its host receipt together; do not delete receipts while retries can still occur.
 
 | Symptom | Recovery |
 |---|---|

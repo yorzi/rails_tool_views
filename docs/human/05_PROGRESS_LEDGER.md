@@ -2,6 +2,12 @@
 
 每个本仓库人工编写的 commit 都有一个新的 WORK 小节和匹配的 Work-ID trailer。此记录是审阅入口，不替代代码、测试或正式发布批准。
 
+### WORK-20261214-07 — 1.1.0 候选全矩阵复核与发布准备
+
+FR-08、NFR-03。在 `6e20da7` 上逐个运行发布清单：三组核心、PostgreSQL 17、两个 RubyLLM 版本、安装包与七个旧版升级、两套浏览器测试、独立安装与审计、文档构建，全部通过，数字见[候选验收](../evidence/V1_1_CANDIDATE.md)。同时修正 `bin/demo` 改名后遗留的说明：运行手册的故障演练和旧工作台页面仍指向 `bin/demo`，照做会启动不识别该变量的新 demo。
+
+复核时运行 `git grep -n "bin/demo"` 核对引用，再按[发布清单](../operations/02_RELEASE_CHECKLIST.md)抽查任一项。本提交只改文档、记录和 `test/dummy` 的说明文字，不进入 gem 包。`released: false` 与未注明日期的变更日志保持不变。远端 CI 在推送分支后确认；模型实测、发布日期、tag 与发布由 owner 决定。
+
 ### WORK-20261214-06 — demo 的双进程投递与端到端覆盖
 
 FR-06、FR-07、FR-08，DELTA-009 的演示与验证。1.1 的主要新增能力是 web 记录、worker 投递，此前 demo 未体现，`bin/demo` 也没有自动化覆盖。新增 `DEMO_DELIVERY=worker bin/demo` 与一次性的 `bin/demo-worker`，后者从宿主保存的聊天解析归属，单条被拒不影响其余；`RETRY_FAILED=1` 显式重试。页面改为聊天与卡片并排，显示卡片修订号、续接状态、投递次数与宿主回执，并补齐空状态。脚本化 transport 移到 `lib/`，不再从自动加载目录手动 require。

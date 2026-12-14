@@ -1,5 +1,46 @@
 # 1.1.0 local candidate
 
+## Branch review on 2026-12-14
+
+WORK-20261214-04..07 reviewed the branch from `074635f`. The results below are for `6e20da7` and replace the counts and checksum in the next section. Suites ran one at a time.
+
+### Defects found and fixed
+
+| Area | Defect |
+| --- | --- |
+| Gem | A web process without an adapter showed **Retry AI follow-up** after a worker failure. The button could only return 503. |
+| Gem | The adapter treated any `chat_resolver` object with its own `parameters` method as a Proc and raised `ArgumentError`. |
+| Demo | A new draft hid earlier confirmed replies from the team lead. |
+| Demo | One card with a changed component contract made the whole page return 500. |
+| Demo | A blank reply reported highlighted fields without a field message. The chat stayed stale after a confirmation. |
+| Guides | The worker example called an undefined `HostDelivery`, and no guide said how a worker finds pending follow-ups. |
+| Runbook | The failure exercise started `bin/demo`, which no longer reads `TOOLVIEWS_DEMO_AGENT_FAILURE`. It now names `bin/demo-workbench`. |
+
+### Local results
+
+| Check | Result |
+| --- | --- |
+| Ruby 3.3.5 with Rails 8.0.5.2 and 8.1.4.1, Ruby 4.0.10 with Rails 8.1.4.1 | Each passed 154 tests / 1,337 assertions, eager load, the packaged host, docs examples and the upgrade replays. |
+| PostgreSQL 17.12 | 158 / 1,357 and eager load on a private socket. The server stopped. |
+| RubyLLM 2.0.0 and 2.2.3 | Each passed 15 / 108 and the guide examples. |
+| Standalone demo | 9 / 100 in the checkout and against the installed gem, plus eager load and the restart check. |
+| Standalone demo in headless Chrome | 5 / 56, four consecutive passes. One test starts `bin/demo` and `bin/demo-worker` as separate processes against a disposable database. |
+| Workbench in headless Chrome | 9 / 81. |
+| Manual review in Chrome | 1200px and 360px, reviewer view. No horizontal overflow. The only console error is the expected 422 for a blank reply. |
+| Dependencies | `bin/check-dependencies` found no advisories in nine locks. The clean install audited its activated gems against ruby-advisory-db `d11a2222`. |
+| Documentation | 5,222 local links resolved. Guide check: zero errors and the two expected candidate warnings across 25 pages. |
+| Release checks | `--candidate` passed. The normal check refused the unreleased docs. The metadata rehearsal in a disposable copy accepted only a matching tag, date and history row. |
+
+The package has 35 files. RubyGems stamps the build time into the archive, so each build has its own checksum even when the files are identical. The build used for these checks was `c111d4fcc32b94f3e0b698cce43d406e3d8697290fdfdc77084b3cd7461fbdd7`. For a checksum you can reproduce, set `SOURCE_DATE_EPOCH` to the commit time. With Ruby 3.3.5 and RubyGems 3.5.16, this command at `6e20da7` gives `1fa341035443d8d0c2d1785ad405ea20f8bb4c92c5ae810d548600110bfb920d`:
+
+```sh
+SOURCE_DATE_EPOCH=$(git log -1 --format=%ct 6e20da7) gem build rails_tool_views.gemspec
+```
+
+### Open observation
+
+The `action.executed` event carries no interaction ID, and the mounted controller has no enqueue hook. A host that delivers from a worker has to scan for pending follow-ups. Adding the ID to the event would extend the public contract, so it is left to the owner.
+
 ## Revalidation on 2026-12-14
 
 The published gem is 1.0.2. The local changes on `feat/rubyllm-1-1-host-integration` are based on `a0c5caf`, one commit ahead of official main `31c89d6`. All 59 reference files match the pinned Spec at `0ea28b1`. The package preserves the core gemspec and engine schema.
@@ -24,7 +65,7 @@ Before replacement, Rails 7.2.3.2 passed 152 tests and 1,309 assertions but its 
 | Documentation | Production build served 1.0.2 at root, candidate 1.1.0 under /next/ and 0.4.0 under /v0/. All 5,217 local links resolved. The preview stopped. Guide lint found zero errors and two expected candidate warnings across 25 pages. |
 | Release checks | Candidate passed. The normal check refused unreleased docs. Disposable metadata fixtures rejected an incorrect tag, missing date and missing release row and passed with matching inputs. No tag was created. |
 
-The tested 35-file artifact is `pkg/rails_tool_views-1.1.0.gem` with SHA-256 `2299ca930e7f041bbe36bc82e17f6d7965f4096f1f669e438e269f736ee6de8b`. Rebuild and verify again after editing the release date. The published artifact will have its own checksum.
+At `074635f`, the tested 35-file artifact was `pkg/rails_tool_views-1.1.0.gem` with SHA-256 `2299ca930e7f041bbe36bc82e17f6d7965f4096f1f669e438e269f736ee6de8b`. Rebuild and verify again after editing the release date. The published artifact will have its own checksum.
 
 ## Release gates
 

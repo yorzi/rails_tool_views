@@ -42,4 +42,4 @@ claim（Surface→interaction lock，attempts+1）→ 提交 → adapter（无�
 
 ## 1.1 分离投递进程
 
-宿主选择 `record_pending_without_adapter = true` 后，web 在动作事务内记录 pending。队列由宿主管理，提交后通知 worker；worker 用当前身份重新授权再投递，缺失 adapter 时保留 pending。默认路径仍为 skipped。独立 demo 使用同步离线回调；持久化聊天和本地回执在同一事务内提交。
+宿主选择 `record_pending_without_adapter = true` 后，web 在动作事务内记录 pending。队列由宿主管理，提交后通知 worker；worker 用当前身份重新授权再投递，缺失 adapter 时保留 pending。默认路径仍为 skipped。未装配 adapter 的 web 页面不显示重试按钮，失败后由 worker 显式重试。挂载控制器没有入队钩子，宿主定期扫描 pending。独立 demo 默认使用同步离线回调，`DEMO_DELIVERY=worker` 演示双进程路径；持久化聊天和本地回执在同一事务内提交。

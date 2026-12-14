@@ -44,4 +44,4 @@ Surface 是动作、投递认领与生命周期转换的共同锁边界，顺序
 
 ## 独立的 1.1 演示宿主
 
-`bin/demo` 启动 `examples/demo`。会话拥有独立工作区；reviewer 发起请求，RubyLLM 的 Chat、Message 和 tool call 落在该宿主的 SQLite。组件动作提交 ReplyDraft，提交后的续接以唯一 delivery key 将聊天回复和回执一起保存。同团队 lead 才能将确认文本写入本地 OutboxEntry。模型只接触脚本化传输。旧工作台由 `bin/demo-workbench` 启动。两个应用的数据库和配置独立。
+`bin/demo` 启动 `examples/demo`。会话拥有独立工作区；reviewer 发起请求，RubyLLM 的 Chat、Message 和 tool call 落在该宿主的 SQLite。组件动作提交 ReplyDraft，提交后的续接以唯一 delivery key 将聊天回复和回执一起保存。同团队 lead 才能将确认文本写入本地 OutboxEntry。模型只接触脚本化传输。`DEMO_DELIVERY=worker` 时 web 进程不装配 adapter，只保存 pending；`bin/demo-worker` 作为第二个进程扫描同一数据库，从保存的 Chat 解析归属后投递。旧工作台由 `bin/demo-workbench` 启动。两个应用的数据库和配置独立。

@@ -49,7 +49,7 @@ BUNDLE_GEMFILE=gemfiles/adapter.gemfile bundle exec rake test:adapter
 BUNDLE_GEMFILE=gemfiles/adapter.gemfile DOCS_ADAPTER=1 bundle exec ruby scripts/docs_examples.rb
 BUNDLE_GEMFILE=gemfiles/ruby_llm20.gemfile bundle exec rake test:adapter
 BUNDLE_GEMFILE=gemfiles/ruby_llm20.gemfile DOCS_ADAPTER=1 bundle exec ruby scripts/docs_examples.rb
-(cd examples/demo && RAILS_ENV=test bundle exec bin/rails db:prepare && bundle exec bin/rails test && bundle exec bin/rails test:system && bundle exec ruby ../../scripts/demo_package_smoke.rb)
+(cd examples/demo && RAILS_ENV=test bundle exec bin/rails db:prepare zeitwerk:check && bundle exec bin/rails test && bundle exec bin/rails test:system && bundle exec ruby ../../scripts/demo_package_smoke.rb)
 bin/check-browser
 bundle exec rake build
 bundle exec ruby scripts/verify_release.rb

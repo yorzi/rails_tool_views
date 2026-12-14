@@ -1,3 +1,13 @@
+# Post-flight — WORK-20261214-04..07
+
+- [x] Each fix has a test. The retry-button and resolver tests fail against the code they replace.
+- [x] The [full local matrix](../evidence/V1_1_CANDIDATE.md) passed at `6e20da7`, one suite at a time. Later changes are documentation, records and text in `test/dummy`, none of it packaged.
+- [x] Engine schema, gemspec, defaults and the declared contract are unchanged. The one visible gem change hides a retry button that could only return 503. Upgrading, What's New and the changelog record it.
+- [x] Guides, runbook, architecture, runtime flow, acceptance, status and re-entry updated.
+- [x] Demo servers, Chrome drivers and the private PostgreSQL instance stopped. No provider request.
+- [ ] Remote CI on the pushed branch. The session handoff reports it.
+- [ ] Owner gates: provider trials, release date and `released: true`, exact CI and Docs on the approved commit, tag and publication.
+
 # Post-flight — WORK-20261214-01
 
 FR-08 and NFR-03 passed locally for the [candidate matrix](../evidence/V1_1_CANDIDATE.md). The default SDK and demo stay at RubyLLM 2.2.3. The compatibility CI change preserves the gemspec. No new schema, authorization, deployment or product decision. Updated the roadmap, public contract, upgrade guide, operations checklist, project status, acceptance and ledger. The release guards remain active. Provider qualification and exact remote checks are pending. The isolated database, browser sessions and docs preview stopped.

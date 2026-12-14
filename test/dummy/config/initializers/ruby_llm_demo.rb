@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-# The agent chat page needs RubyLLM 2.0 or later; bin/demo runs with
+# The agent chat page needs RubyLLM 2.0 or later; bin/demo-workbench runs with
 # gemfiles/adapter.gemfile. Under the core Gemfile the rest of the demo runs.
 begin
   require "rails_tool_views/adapters/ruby_llm"

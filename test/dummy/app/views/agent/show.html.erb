@@ -1,7 +1,7 @@
 <header class="demo-header"><p class="demo-eyebrow">05 / AGENT CHAT</p><h1>A model proposes.<br>Your Rails app decides.</h1><p class="demo-lead">A real RubyLLM chat calls the <code>present_ui</code> tool. The view it presents is a trusted Partial, and your choice returns to the chat as a new turn.</p></header>
 <% if flash[:alert] %><p class="agent-alert" role="alert"><%= flash[:alert] %></p><% end %>
 <% unless @available %>
-  <div class="demo-empty"><span class="section-kicker">RUBYLLM NOT LOADED</span><h2>This page needs the RubyLLM bundle.</h2><p>Start the demo with <code>bin/demo</code>, which uses <code>gemfiles/adapter.gemfile</code> and RubyLLM 2.0 or later.</p></div>
+  <div class="demo-empty"><span class="section-kicker">RUBYLLM NOT LOADED</span><h2>This page needs the RubyLLM bundle.</h2><p>Start the demo with <code>bin/demo-workbench</code>, which uses <code>gemfiles/adapter.gemfile</code> and RubyLLM 2.0 or later.</p></div>
 <% else %>
 <div class="agent-grid">
   <section class="agent-chat" aria-label="Conversation">
