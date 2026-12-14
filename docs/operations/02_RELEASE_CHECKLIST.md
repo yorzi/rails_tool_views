@@ -14,11 +14,11 @@ On 2026-10-30 Andy asks to fix the rails_tool_views findings from the rails_ai_a
 
 Andy explicitly authorizes 0.3.0 push, remote verification, publication and documentation commits on 2026-10-19. 0.3 delivery is verified; [actual evidence](../evidence/RELEASE_0_3_0.md) records the immutable tag, remote runs, published checksums and hosted checks. Prior tags remain immutable.
 
-## 1.1.0 offline candidate
+## 1.1.0 release
 
-See [candidate validation](../evidence/V1_1_CANDIDATE.md). Before tagging, complete the separately authorized provider trials, review advisory results, change the candidate metadata to released, and run CI and docs on the exact approved commit. The previous release remains the stable site until publication.
+On 2026-12-14 Andy requests merging to `main` and formally releasing 1.1.0, which authorizes push, exact remote CI, `v1.1.0`, OIDC publication and docs. Andy had deferred the paid provider trials and releases without them, so they are not a gate for this tag. The adapter stays experimental. See [candidate validation](../evidence/V1_1_CANDIDATE.md).
 
-### Provider trials before tagging
+### Provider trials
 
 Keep the adapter suite offline. A live run needs separate approval for both model IDs and the total spend. Only then load one provider credential from a protected environment, set `TOOLVIEWS_PROVIDER` to `openai` or `anthropic`, set `TOOLVIEWS_MODEL` to the approved ID and opt in with `TOOLVIEWS_LIVE_SMOKE=1`. Run `BUNDLE_GEMFILE=gemfiles/adapter.gemfile bundle exec ruby examples/provider_smoke.rb` once for that provider. Clear the opt-in after each trial.
 

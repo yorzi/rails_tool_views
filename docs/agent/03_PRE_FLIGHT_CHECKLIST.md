@@ -1,3 +1,7 @@
+# Pre-flight — WORK-20261214-08..09
+
+Andy requests merging to `main` and formally releasing 1.1.0. Start at 5e1ced0, whose nine CI jobs passed, with `origin/main` at 31c89d6 and no `v1.1.0` tag or registry version. Change release metadata and records only. Provider calls are not authorized. Published versions and existing tags stay immutable.
+
 # Pre-flight — WORK-20261214-04..07
 
 Andy requests a review of the 1.1.0 changes on feat/rubyllm-1-1-host-integration, bug fixes, a stronger demo, integration and E2E tests, commits per fix and a push once verified. Start at 074635f, with a clean tree. FR-02/04/05/06/07/08 and NFR-03 apply. Baseline before changes: core 152 / 1,309, adapter 14 / 100, standalone demo 2 / 40. Keep defaults, the declared contract, engine schema and runtime dependencies unchanged. `released: false`, the undated changelog, paid provider trials, tags and publication stay with Andy.

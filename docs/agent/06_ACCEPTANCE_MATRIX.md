@@ -216,3 +216,7 @@ FR-08 / NFR-03 LOCAL_PASS on the refreshed [1.1.0 candidate](../evidence/V1_1_CA
 ## WORK-20261214-04..07 — branch review, worker delivery and demo E2E
 
 FR-06/07 LOCAL_PASS for delivery split across processes: an action through the mounted controller without an adapter, delivery in a separate process, no duplicate on a second run, and no retry control that the web process cannot honor. FR-04/05/08 LOCAL_PASS for the standalone host: earlier confirmed replies stay reachable, one changed contract affects one card, field errors are associated with their input, and the real launchers pass a browser test through pending, delivered, failed, retried and restarted states. NFR-03 LOCAL_PASS on the [full matrix](../evidence/V1_1_CANDIDATE.md). Transports were scripted. Live providers, assistive-technology review and publication remain unverified.
+
+## WORK-20261214-08 — 1.1.0 release metadata (local)
+
+FR-08 / NFR-03 LOCAL_PASS on the release tree: Ruby 3.3.5 / Rails 8.1.4.1 core 154/1337 with eager load, package smoke, upgrades from all seven published versions, docs examples, `verify_release.rb` RELEASE_PACKAGE_PASS (35 files), advisory checks on nine locks, clean install with activated-dependency audit, versioned docs build with 5,222 links and none broken. The other lanes carry over from `5e1ced0` ([remote run 49260973167](https://github.com/yorzi/rails_tool_views/actions/runs/49260973167), nine jobs) and run again on this commit before the tag. Live provider trials: NOT_RUN.

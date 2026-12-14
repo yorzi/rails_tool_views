@@ -54,3 +54,7 @@ WORK-20261030-01 installer keeps an existing Engine mount and shared-runtime doc
 ## Local 1.1.0 candidate
 
 WORK-20261203-01 covers the split-worker option, integration fixes, RubyLLM 2.2.3 and the standalone offline Rails host. WORK-20261214-01 refreshes the test bundles, checks provider trial tooling offline and verifies release metadata and the installed candidate. The [candidate evidence](../evidence/V1_1_CANDIDATE.md) records the verification and outstanding release gates.
+
+## Owner-authorized 1.1.0 release
+
+WORK-20261203-01 and WORK-20261214-01..03 offline candidate → WORK-20261214-04..07 branch review, fixes, demo worker mode and E2E coverage → WORK-20261214-08 release metadata on `main` → WORK-20261214-09 exact CI, annotated v1.1.0, OIDC publication and hosted acceptance.

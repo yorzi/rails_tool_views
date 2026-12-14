@@ -82,3 +82,9 @@ Andy asks to check the rails_tool_views findings recorded by the rails_ai_admin 
 ## 2026-12-03 offline 1.1.0 preparation
 
 Andy requests a local 1.1.0 candidate, the latest stable RubyLLM, an enhanced independent demo and a decision on the four roadmap trade-offs. Andy explicitly selects offline verification with live OpenAI and Anthropic qualification deferred until before publication. DELTA-009 records the opt-in FR-06 extension. Release authorization and the pinned external specification are unchanged.
+
+## 2026-12-14 branch review and 1.1.0 release
+
+Andy first requests a review of the 1.1.0 branch, fixes, a stronger demo, integration and E2E coverage, per-fix commits and a push of `feat/rubyllm-1-1-host-integration`. After reading the result, which lists the live provider trials as open and unapproved, Andy requests merging to `main` and formally releasing 1.1.0. This authorizes the 1.1.0 release metadata, fast-forwarding and pushing `main`, exact remote CI, the annotated `v1.1.0` tag, the existing OIDC publication and GitHub Release, versioned Pages verification and a delivery-record commit.
+
+It does not authorize provider calls. The trials that the release checklist placed before tagging were not run and are not reported as met. The RubyLLM adapter stays experimental, and the public docs say that it is tested offline only. The public 1.0 contract, engine schema, runtime dependencies and pinned external Specs stay unchanged.

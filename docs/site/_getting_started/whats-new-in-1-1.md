@@ -29,4 +29,4 @@ Set `record_pending_without_adapter = true` if only the worker loads your adapte
 
 ## Resolve the owner from the interaction
 
-Your RubyLLM chat resolver can declare a second positional parameter for the interaction payload. Use its Surface ID with the context reference to look up the owner. See [RubyLLM Integration]({% link _advanced/ruby-llm.md %}#continue-the-chat) for a complete example. The adapter remains experimental during offline qualification.
+Your RubyLLM chat resolver can declare a second positional parameter for the interaction payload. Use its Surface ID with the context reference to look up the owner. See [RubyLLM Integration]({% link _advanced/ruby-llm.md %}#continue-the-chat) for a complete example. The adapter is still experimental. It is tested with scripted OpenAI and Anthropic transports, not with live providers, so check it against your own model before you rely on it.

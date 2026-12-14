@@ -1,5 +1,7 @@
 # 1.1.0 local candidate
 
+On 2026-12-14, after this review, the owner asked to merge and release 1.1.0 without the live provider trials. The gates below describe the candidate before that decision.
+
 ## Branch review on 2026-12-14
 
 WORK-20261214-04..07 reviewed the branch from `074635f`. The results below are for `6e20da7` and replace the counts and checksum in the next section. Suites ran one at a time.

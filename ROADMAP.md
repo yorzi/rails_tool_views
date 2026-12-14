@@ -25,11 +25,11 @@ The 2026-10-26 audit added these after 1.0.0. They are patch-sized and need no m
 
 The 1.0.1 tag tested RubyLLM 2.0.0 and 2.1.0 in CI. Version 2.1.1 passed locally.
 
-### 1.1.0 local candidate, 2026-12-14
+### 1.1.0, released 2026-12-14
 
 The standalone Rails host exercises RubyLLM 2.2.3's generated `acts_as_chat` records, scoped review actions, reloading, retry and durable delivery receipts. The adapter accepts a payload-aware resolver. The 2.0.0 floor remains covered. See [candidate validation](docs/evidence/V1_1_CANDIDATE.md).
 
-The adapter stays experimental. Before public release, run authorized OpenAI and Anthropic present/act/continue trials. Record model versions, schema acceptance, mismatched component/props pairs, failure counts and cost. Keep one scoped tool with server-side validation. Narrow the catalog to one component when the task permits; splitting tools across all hosts needs measured provider evidence.
+The adapter stays experimental. The owner released 1.1.0 without the planned live trials. Before the adapter can leave experimental status, run authorized OpenAI and Anthropic present/act/continue trials. Record model versions, schema acceptance, mismatched component/props pairs, failure counts and cost. Keep one scoped tool with server-side validation. Narrow the catalog to one component when the task permits; splitting tools across all hosts needs measured provider evidence.
 
 ### Design decisions for 1.1
 
@@ -66,7 +66,7 @@ The sections below record how 1.0 was reached. They are kept as history.
 | 1.0.0.rc1 | Frozen contract | Skipped by owner decision, 2026-10-26 | Conditions 5 and 6 waived for 1.0.0 (DELTA-008) |
 | 1.0.0 | Compatibility commitment | Fixes and final release verification | Owner reviews evidence and authorizes publication |
 
-Use 0.x.y patches for compatible fixes. Put breaking changes in a planned minor with migration instructions. Add another 0.x iteration only for an unresolved gap, not to fill a version schedule. The public gem is 1.0.2; future publication needs separate authorization.
+Use 0.x.y patches for compatible fixes. Put breaking changes in a planned minor with migration instructions. Add another 0.x iteration only for an unresolved gap, not to fill a version schedule. The public gem is 1.0.2 and 1.1.0 is being released; future publication needs separate authorization.
 
 ### 0.2.0: two small improvements
 

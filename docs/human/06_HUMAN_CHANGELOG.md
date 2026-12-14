@@ -89,3 +89,7 @@ RubyLLM适配器需要RubyLLM 2.0+：1.x不把ToolCall传给工具也不认工�
 ## 2026-10-30 — 1.0.2：安装器保留已有mount，明确每进程一个运行时
 
 第一个外部消费方（rails_ai_admin）带来的修正。安装器不再给已有自定义路径的宿主追加同名mount。另一个gem在宿主里展示Surface时与宿主共用同一份配置、registry和mount；最后一次`configure`对所有Surface生效，所以配置留给宿主，组件用自己的key前缀。分开的运行时是将来的owner决定，不在1.0契约内。补丁版本：无迁移、无依赖或契约变化。
+
+## 2026-12-14 — 1.1.0：投递可以放到独立 worker，并有了真实的 Rails demo
+
+需要更新的认知有三点。第一，web 进程可以不装配 adapter：打开 `record_pending_without_adapter` 后只保存待投递任务，由 worker 投递；默认行为不变。没有 adapter 的页面不再显示必然失败的重试按钮，失败后由 worker 重试。挂载控制器没有入队钩子，宿主需要定期扫描 pending。第二，`bin/demo` 现在启动 `examples/demo` 这个独立宿主，旧工作台改用 `bin/demo-workbench`。第三，适配器仍是 experimental，只用脚本化传输验证过；owner 决定不等付费实测先发布。次版本：无迁移、无运行时依赖变化。

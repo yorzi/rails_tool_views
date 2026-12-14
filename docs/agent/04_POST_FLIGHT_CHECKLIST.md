@@ -1,3 +1,10 @@
+# Post-flight — WORK-20261214-08
+
+- [x] Changelog dated 2026-12-14, `released: true`, release history row and What's New aligned. The normal release check passes without `--candidate` and refuses a `v1.0.2` tag.
+- [x] Metadata, public docs and records only. Application code, schema, gemspec and lockfiles match `5e1ced0`, whose nine remote CI jobs passed.
+- [x] The owner's release decision and the trials that were not run are recorded in SPEC_BASELINE. Public docs state that the adapter is tested offline only.
+- [ ] Exact CI and Docs on this commit, tag, publication and hosted acceptance: WORK-20261214-09.
+
 # Post-flight — WORK-20261214-04..07
 
 - [x] Each fix has a test. The retry-button and resolver tests fail against the code they replace.

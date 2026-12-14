@@ -17,6 +17,7 @@ The next candidate is [{{ site.version }}]({% link _getting_started/whats-new-in
 
 | Version | Date | Highlights |
 | --- | --- | --- |
+| [1.1.0](https://github.com/yorzi/rails_tool_views/releases/tag/v1.1.0) | 2026-12-14 | [Delivery from a separate worker, a payload-aware chat resolver and a standalone demo]({% link _getting_started/whats-new-in-1-1.md %}). |
 | [1.0.2](https://github.com/yorzi/rails_tool_views/releases/tag/v1.0.2) | 2026-10-30 | The installer keeps an existing Engine mount; [one runtime per process]({% link _getting_started/configuration.md %}#share-one-runtime) is documented. |
 | [1.0.1](https://github.com/yorzi/rails_tool_views/releases/tag/v1.0.1) | 2026-10-28 | The RubyLLM adapter requires RubyLLM 2.0 ([Upgrading]({% link _reference/upgrading.md %})), chat integration guides and an agent chat demo. |
 | [1.0.0](https://github.com/yorzi/rails_tool_views/releases/tag/v1.0.0) | 2026-10-26 | [Frozen public contract]({% link _getting_started/whats-new-in-1-0.md %}), attested delivery reconciliation and paged cleanup. |

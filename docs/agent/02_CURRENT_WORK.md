@@ -1,5 +1,10 @@
 # Current work
 
+## Owner-authorized 1.1.0 release (2026-12-14)
+
+- [x] WORK-20261214-08: fast-forward `main`, 1.1.0 release date, `released: true`, release history, owner decision on the provider trials and the release checks.
+- [ ] WORK-20261214-09: push `main`, exact CI/Docs, annotated `v1.1.0`, OIDC publication, registry/checksum/Release, hosted docs, delivery evidence.
+
 ## 1.1.0 candidate review (2026-12-14)
 
 Andy asked for a review of this branch, fixes, a stronger demo, integration and E2E coverage, per-fix commits and a branch push. Tagging and publication are not authorized.

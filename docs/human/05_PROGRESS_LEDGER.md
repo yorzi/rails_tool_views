@@ -2,6 +2,12 @@
 
 每个本仓库人工编写的 commit 都有一个新的 WORK 小节和匹配的 Work-ID trailer。此记录是审阅入口，不替代代码、测试或正式发布批准。
 
+### WORK-20261214-08 — 1.1.0 发布元数据
+
+FR-08、NFR-03。owner 要求合并到 `main` 并正式发布 1.1.0。`main` 快进到已通过远端 CI 的 `5e1ced0`，本提交只改发布元数据、公开文档与记录：变更日志日期、`released: true`、发布历史、What's New。付费模型实测未执行，owner 知情后决定先发布，见 SPEC_BASELINE；公开文档写明适配器仍为 experimental，只经过离线验证。
+
+复核时构建后运行 `bundle exec ruby scripts/verify_release.rb`，不带 `--candidate` 应通过，设置 `GITHUB_REF_NAME=v1.0.2` 应拒绝。核心、安装包、七个旧版升级、独立安装审计与文档检查在发布树上重跑通过。gem 代码、迁移、依赖未变。下一步推送 `main`，精确 CI 与 Docs 通过后打 `v1.1.0`。
+
 ### WORK-20261214-07 — 1.1.0 候选全矩阵复核与发布准备
 
 FR-08、NFR-03。在 `6e20da7` 上逐个运行发布清单：三组核心、PostgreSQL 17、两个 RubyLLM 版本、安装包与七个旧版升级、两套浏览器测试、独立安装与审计、文档构建，全部通过，数字见[候选验收](../evidence/V1_1_CANDIDATE.md)。同时修正 `bin/demo` 改名后遗留的说明：运行手册的故障演练和旧工作台页面仍指向 `bin/demo`，照做会启动不识别该变量的新 demo。

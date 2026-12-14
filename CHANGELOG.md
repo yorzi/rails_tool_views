@@ -1,6 +1,8 @@
 # Changelog
 
-## [1.1.0] - Unreleased
+## [1.1.0] - 2026-12-14
+
+No migration or runtime dependency. Data saved by 0.1.0 through 1.0.2 upgrades unchanged. The RubyLLM adapter stays experimental: it is tested with scripted transports, not with live providers.
 
 - Keep requested interactions pending for a separate worker with the opt-in `record_pending_without_adapter` setting. Existing defaults and engine migrations are unchanged.
 - Fix: offer **Retry AI follow-up** in a saved view only when the web process has an adapter. Without one, the button always failed with `AGENT_NOT_CONFIGURED`.
