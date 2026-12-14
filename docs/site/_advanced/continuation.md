@@ -14,6 +14,7 @@ After reading this guide, you will know:
 
 * Request continuation after an action commits.
 * Deduplicate delivery and retry failed attempts.
+* Deliver from a worker when the web process has no adapter.
 
 ## Request a Follow-Up
 
@@ -29,16 +30,21 @@ If delivery would start but no adapter is passed or configured, `deliver` raises
 
 For slow work, set `auto_deliver = false` and have the host enqueue delivery. The gem does not provide a job queue or poll a provider. Re-resolve authorized scope in the job; do not serialize a browser-supplied identity as authority.
 
-If only the worker loads your adapter, configure the web tier to keep requested follow-ups pending:
+## Deliver from a Separate Worker
+
+Your web process may not load the adapter, for example when only the worker has provider credentials. By default that web process records the follow-up as `skipped`, and no worker can pick it up later. Keep it pending instead:
 
 ```ruby
+# Web process
 RailsToolViews.configure do |config|
   config.record_pending_without_adapter = true
   config.auto_deliver = false
 end
 ```
 
-Enqueue the committed interaction from the host. Both settings also work when web and worker share one initializer.
+The view shows that its follow-up is pending, and the action returns HTTP 202. The worker sets `agent_adapter` and calls `deliver`. Both settings also work when web and worker share one initializer.
+
+If the worker's attempt fails, the saved view reports the failure without a **Retry AI follow-up** button, because this web process cannot deliver. Retry from the worker with `retry_failed: true`. A web process that has the adapter keeps the button.
 
 ## Run a Host Job After Commit
 
@@ -56,7 +62,22 @@ end
 
 `Membership` is a host model in this example. Re-resolve current identity and permissions from trusted host data. Deliver outside database transactions; an open transaction raises `DELIVERY_IN_TRANSACTION` before calling the adapter. Dispatch can join a host transaction, but enqueue the job only after commit.
 
-A process can stop between commit and enqueue. Recover committed `pending` interactions from a host-owned scheduled scan or durable outbox. Resolve and authorize each owner again. Do not automatically retry `failed` work without an explicit host decision. A fresh `delivering` lease skips another call; an expired lease can be reclaimed.
+When your code calls `dispatch`, enqueue the job with the receipt's `interaction_id`. The mounted controller has no enqueue hook, and a process can stop between commit and enqueue. Cover both cases with a recurring scan of committed work:
+
+```ruby
+class DeliverPendingViewsJob < ApplicationJob
+  def perform
+    RailsToolViews::AgentInteraction.where(status: "pending").includes(:surface).find_each do |interaction|
+      surface = interaction.surface
+      membership = Membership.active.find_by(
+        actor_ref: surface.actor_ref, tenant_ref: surface.tenant_ref)
+      ContinueViewJob.perform_later(interaction.id, membership_id: membership.id) if membership
+    end
+  end
+end
+```
+
+Enqueueing the same interaction twice is safe: one job claims it and the other does nothing. Resolve and authorize each owner again. Do not automatically retry `failed` work without an explicit host decision. A fresh `delivering` lease skips another call; an expired lease can be reclaimed.
 
 The maintained demo includes `DemoV1::ContinuationJob`. Its tests boot another process, stop it after the host effect commits and restart delivery with the same key. The host receipt prevents a second reply. The gem provides no job scheduler.
 

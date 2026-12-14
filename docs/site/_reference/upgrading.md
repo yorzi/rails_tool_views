@@ -37,9 +37,11 @@ bin/rails zeitwerk:check
 
 Check an existing saved view and replay a prior action in a test database before rolling out the update. Use a maintained Rails 8.1 patch release for deployment.
 
-Existing 1.0.2 hosts need no engine migration. If you have a one-argument RubyLLM chat resolver, you can keep it. Accept a second positional argument to check the referenced Surface against the chat owner. RubyLLM remains optional. The demo has its own SQLite database and uses RubyLLM’s generated models.
+Existing 1.0.2 hosts need no engine migration. If you have a one-argument RubyLLM chat resolver, you can keep it. Accept a second positional argument to check the referenced Surface against the chat owner. If your resolver already declares an optional second positional parameter for another purpose, make it a keyword: 1.1 passes the payload there. RubyLLM remains optional. The demo has its own SQLite database and uses RubyLLM’s generated models.
 
 With RubyLLM 2.2, match a stored tool result to the SDK tool call’s ID. RubyLLM tracks the provider’s wire ID separately. Keep both when saving your own transcript, or use the SDK’s persisted chat models. The [1.1 guide]({% link _getting_started/whats-new-in-1-1.md %}) covers worker delivery settings.
+
+A saved view now shows **Retry AI follow-up** only when the web process has an `agent_adapter`. Without one, the button always returned `AGENT_NOT_CONFIGURED`.
 
 Existing Surfaces, action receipts, presentation correlations, component digests and delivery keys remain valid. The upgrade check saves data with every published release from 0.1.0 through 1.0.2 and replays it with {{ site.version }}.
 

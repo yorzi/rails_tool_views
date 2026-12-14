@@ -2,6 +2,12 @@
 
 每个本仓库人工编写的 commit 都有一个新的 WORK 小节和匹配的 Work-ID trailer。此记录是审阅入口，不替代代码、测试或正式发布批准。
 
+### WORK-20261214-04 — web/worker 分离投递的界面与文档
+
+FR-06、FR-07，DELTA-009 的后续修复（IMPLEMENTATION_BUG）。复核发现：web 进程不加载 adapter 时，worker 投递失败后页面仍显示 Retry AI follow-up，点击必得 503。现在仅在本进程配置了 adapter 时显示该按钮，JSON 重试接口与错误码不变。chat_resolver 的参数探测改为检查 `#call` 本身，避免把自带 `parameters` 方法的对象误判为 Proc。续接指南补充独立 worker 一节、待投递扫描任务和 `HostDelivery` 的完整示例。
+
+复核时运行 `bundle exec ruby -Itest test/split_delivery_test.rb`：经挂载的控制器提交，由另一进程投递，重复投递只产生一条回复；再看 worker 失败后页面无重试按钮。两个 SDK 的 adapter 测试各通过 15 / 108。无迁移、依赖或公开契约变更。挂载控制器没有入队钩子，宿主需定期扫描 pending，指南已写明。
+
 ### WORK-20261214-01 — 1.1.0 依赖复核与离线发布演练
 
 FR-08、NFR-03。把持续兼容测试移至 Rails 8.0.5.2，保留 gemspec 范围，明确旧宿主的升级风险。统一九份锁文件的审计流程，更新测试和文档依赖，修复候选指南误用稳定版本号和发布手册沿用旧标签的问题。发布检查现核对变更日志日期与发布历史。实测脚本覆盖两家服务的展示、操作和后续对话。无新增引擎迁移、运行时依赖或产品范围变更。

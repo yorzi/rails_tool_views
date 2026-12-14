@@ -1,3 +1,7 @@
+# Pre-flight — WORK-20261214-04..07
+
+Andy requests a review of the 1.1.0 changes on feat/rubyllm-1-1-host-integration, bug fixes, a stronger demo, integration and E2E tests, commits per fix and a push once verified. Start at 074635f, with a clean tree. FR-02/04/05/06/07/08 and NFR-03 apply. Baseline before changes: core 152 / 1,309, adapter 14 / 100, standalone demo 2 / 40. Keep defaults, the declared contract, engine schema and runtime dependencies unchanged. `released: false`, the undated changelog, paid provider trials, tags and publication stay with Andy.
+
 # Pre-flight — WORK-20261214-01
 
 Andy requests dependency review and verification before release. Continue the existing 1.1.0 work on feat/rubyllm-1-1-host-integration at a0c5caf (official base 31c89d6). All 59 Spec files match 0ea28b1. FR-08 and NFR-03 cover distribution. Preserve the gemspec range and optional adapter, retest historical compatibility, replace the affected test stack with a patched line and check every lock without exceptions. Verify both SDK endpoints, browser, databases, upgrade paths, independent installation, documentation and release guards. No schema or product change. No paid requests, tags or publication.

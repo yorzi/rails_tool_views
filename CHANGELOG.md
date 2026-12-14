@@ -3,6 +3,7 @@
 ## [1.1.0] - Unreleased
 
 - Keep requested interactions pending for a separate worker with the opt-in `record_pending_without_adapter` setting. Existing defaults and engine migrations are unchanged.
+- Fix: offer **Retry AI follow-up** in a saved view only when the web process has an adapter. Without one, the button always failed with `AGENT_NOT_CONFIGURED`.
 - Let a RubyLLM chat resolver accept the interaction payload as a second argument. Single-schema catalogs send their props schema directly. The adapter matrix covers RubyLLM 2.0.0 and 2.2.3.
 - Start an independent offline Rails host with `bin/demo`. It persists RubyLLM tool calls, reviews and deduplicated follow-ups. The original demo remains available with `bin/demo-workbench`.
 - Load the declared Turbo dependency in the engine entry point so that mounted action responses work when the host has no explicit Turbo Gemfile entry.

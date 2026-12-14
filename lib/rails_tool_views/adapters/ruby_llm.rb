@@ -63,9 +63,11 @@ module RailsToolViews
       # only starts a supported user turn; RubyLLM prevents pending-tool mixing.
       class Continuation
         # Accepts authorized chat resolution and durable host delivery deduplication.
+        # A resolver with a second positional parameter also receives the interaction payload.
         def initialize(chat_resolver:, delivery:)
           @chat_resolver, @delivery = chat_resolver, delivery
-          callable = chat_resolver.respond_to?(:parameters) ? chat_resolver : chat_resolver.method(:call)
+          # Inspect #call itself: a resolver object may define its own #parameters.
+          callable = case chat_resolver when Proc, Method then chat_resolver else chat_resolver.method(:call) end
           @accepts_payload = callable.parameters.count { |kind, _| %i[req opt].include?(kind) } >= 2
         end
         # Starts a user turn within the host delivery deduplication block.

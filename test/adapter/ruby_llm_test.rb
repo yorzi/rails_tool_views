@@ -99,6 +99,23 @@ class RubyLLMAdapterTest < ActiveSupport::TestCase
     assert_equal [:assistant, :tool, :user, :assistant], conversation.messages.map(&:role)
     assert_equal payload, JSON.parse(conversation.messages[-2].content)
   end
+  test "a resolver receives the payload only when its call accepts a second positional argument" do
+    payload = { "context_ref" => "chat-1", "surface_id" => "surface-1" }
+    conversation = Struct.new(:turns) { def ask(content) = turns << content }
+    seen = []
+    one = Class.new { define_method(:call) { |ref| seen << [ref]; conversation.new([]) }; define_method(:parameters) { { model: "host-owned" } } }
+    two = Class.new { define_method(:call) { |ref, interaction| seen << [ref, interaction]; conversation.new([]) }; define_method(:parameters) { [] } }
+    resolvers = {
+      ->(ref) { seen << [ref]; conversation.new([]) } => 1, ->(ref, interaction) { seen << [ref, interaction]; conversation.new([]) } => 2,
+      ->(ref, chat: nil) { seen << [ref]; conversation.new([]) } => 1, ->(*refs) { seen << refs; conversation.new([]) } => 1,
+      one.new => 1, two.new => 2, one.new.method(:call) => 1, two.new.method(:call) => 2
+    }
+    resolvers.each do |resolver, arity|
+      RailsToolViews::Adapters::RubyLLM::Continuation.new(chat_resolver: resolver, delivery: ->(_key, &turn) { turn.call })
+        .call(payload, delivery_key: "delivery-1")
+      assert_equal ["chat-1", payload].first(arity), seen.pop
+    end
+  end
   module DataForSchema
     def self.stringify(value)
       RailsToolViews::Data.normalize(value)

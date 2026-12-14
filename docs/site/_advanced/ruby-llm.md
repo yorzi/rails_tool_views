@@ -84,13 +84,26 @@ RailsToolViews.configuration.agent_adapter = RailsToolViews::Adapters::RubyLLM::
   delivery: ->(key, &turn) { HostDelivery.run_once(key, &turn) })
 ```
 
-`Conversation` and `HostDelivery` belong to the host. A one-argument resolver continues to receive only the context reference. Declare a second positional parameter to receive the interaction payload. Resolve the chat's owner from your own records, never from the payload. The resolver attaches `PresentUI` again, scoped to that owner, so the model can present another view while it answers. `Continuation` sends the payload as a new user turn with `Chat#ask`. A chat with unanswered tool calls raises `RubyLLM::PendingToolCallsError`, and the delivery fails until that round finishes.
+`Conversation`, `DeliveryReceipt` and `HostDelivery` belong to the host. Give `delivery_receipts.delivery_key` a unique index, then run each delivery key once:
 
-The delivery callable owns deduplication. When the transcript and the receipt commit together, a retried delivery cannot add a second reply, although the model may be asked again after a crash. With `auto_deliver`, the follow-up runs inside the action request; for a live model, set `auto_deliver = false` and deliver from a job as [Agent Continuation]({% link _advanced/continuation.md %}) shows.
+```ruby
+class HostDelivery
+  def self.run_once(key)
+    DeliveryReceipt.transaction do
+      receipt = DeliveryReceipt.create_or_find_by!(delivery_key: key)
+      yield if receipt.previously_new_record?
+    end
+  end
+end
+```
+
+A one-argument resolver continues to receive only the context reference. Declare a second positional parameter to receive the interaction payload. Resolve the chat's owner from your own records, never from the payload. The resolver attaches `PresentUI` again, scoped to that owner, so the model can present another view while it answers. `Continuation` sends the payload as a new user turn with `Chat#ask`. A chat with unanswered tool calls raises `RubyLLM::PendingToolCallsError`, and the delivery fails until that round finishes.
+
+The delivery callable owns deduplication. When the transcript and the receipt commit together, a retried delivery cannot add a second reply, although the model may be asked again after a crash. The example keeps its transaction open while the model answers. That suits a short request. For a slow model, call it outside the transaction, commit the reply and receipt together afterward, and [reconcile uncertain deliveries]({% link _advanced/lifecycle.md %}#reconcile-an-uncertain-delivery). With `auto_deliver`, the follow-up runs inside the action request; for a live model, set `auto_deliver = false` and deliver from a job as [Agent Continuation]({% link _advanced/continuation.md %}) shows.
 
 ## See It Run
 
-The [demo]({% link _getting_started/demo.md %}#talk-to-an-agent) runs this integration with RubyLLM's real chat loop. Only the network is scripted. See `test/dummy/lib/demo_llm.rb` for the tool, transcript and continuation wiring, and `test/adapter/demo_agent_test.rb` for the checks.
+The [demo]({% link _getting_started/demo.md %}#talk-to-an-agent) runs this integration with RubyLLM's real chat loop. Only the network is scripted. With RubyLLM's `acts_as_chat` models, read `examples/demo/app/models/chat.rb` and `examples/demo/app/services/review_delivery.rb`. For a transcript you store yourself, read `test/dummy/lib/demo_llm.rb`.
 
 ## Next Steps
 
