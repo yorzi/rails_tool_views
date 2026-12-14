@@ -1,6 +1,6 @@
 # Roadmap
 
-**1.0.2 is published, 2026-10-30.** See [1.0.2 delivery evidence](docs/evidence/RELEASE_1_0_2.md). 1.0.1 was published on 2026-10-28; see [1.0.1 delivery evidence](docs/evidence/RELEASE_1_0_1.md). **1.0.0 was published on 2026-10-26 under an owner exception.** See [delivery evidence](docs/evidence/RELEASE_1_0_0.md). 1.0.0 declares the [public contract](docs/site/_reference/public-contract.md), carries the audit fixes and settles lifecycle semantics: paged cleanup, host-attested delivery reconciliation and loud failure without an adapter (ADR 010). The [readiness record](docs/evidence/RC1_READINESS.md) shows conditions 1, 2 (engineering host), 3 (local) and 4 met. The owner chose to publish 1.0.0 directly, skipping rc1, with conditions 5 and 6's independent review and formal disposition waived rather than met (DELTA-008). Versions 0.1.0 through 0.4.0 are published; see [0.4 delivery evidence](docs/evidence/RELEASE_0_4_0.md). Provider calls and later releases still need their own authorization. Dates are not promised.
+**1.1.0 is published, 2026-12-14.** See [1.1.0 delivery evidence](docs/evidence/RELEASE_1_1_0.md). 1.0.2 was published on 2026-10-30; see [1.0.2 delivery evidence](docs/evidence/RELEASE_1_0_2.md). 1.0.1 was published on 2026-10-28; see [1.0.1 delivery evidence](docs/evidence/RELEASE_1_0_1.md). **1.0.0 was published on 2026-10-26 under an owner exception.** See [delivery evidence](docs/evidence/RELEASE_1_0_0.md). 1.0.0 declares the [public contract](docs/site/_reference/public-contract.md), carries the audit fixes and settles lifecycle semantics: paged cleanup, host-attested delivery reconciliation and loud failure without an adapter (ADR 010). The [readiness record](docs/evidence/RC1_READINESS.md) shows conditions 1, 2 (engineering host), 3 (local) and 4 met. The owner chose to publish 1.0.0 directly, skipping rc1, with conditions 5 and 6's independent review and formal disposition waived rather than met (DELTA-008). Versions 0.1.0 through 0.4.0 are published; see [0.4 delivery evidence](docs/evidence/RELEASE_0_4_0.md). Provider calls and later releases still need their own authorization. Dates are not promised.
 
 The goal is a Rails component runtime that is easy to integrate, safe to operate and stable to upgrade. The core remains independent of AI providers; customer, ticket and content services stay in the host.
 
@@ -25,9 +25,9 @@ The 2026-10-26 audit added these after 1.0.0. They are patch-sized and need no m
 
 The 1.0.1 tag tested RubyLLM 2.0.0 and 2.1.0 in CI. Version 2.1.1 passed locally.
 
-### 1.1.0, released 2026-12-14
+### 1.1.0, published 2026-12-14
 
-The standalone Rails host exercises RubyLLM 2.2.3's generated `acts_as_chat` records, scoped review actions, reloading, retry and durable delivery receipts. The adapter accepts a payload-aware resolver. The 2.0.0 floor remains covered. See [candidate validation](docs/evidence/V1_1_CANDIDATE.md).
+The standalone Rails host exercises RubyLLM 2.2.3's generated `acts_as_chat` records, scoped review actions, reloading, retry and durable delivery receipts. The adapter accepts a payload-aware resolver. The 2.0.0 floor remains covered. See [candidate validation](docs/evidence/V1_1_CANDIDATE.md) and [delivery evidence](docs/evidence/RELEASE_1_1_0.md).
 
 The adapter stays experimental. The owner released 1.1.0 without the planned live trials. Before the adapter can leave experimental status, run authorized OpenAI and Anthropic present/act/continue trials. Record model versions, schema acceptance, mismatched component/props pairs, failure counts and cost. Keep one scoped tool with server-side validation. Narrow the catalog to one component when the task permits; splitting tools across all hosts needs measured provider evidence.
 
@@ -66,7 +66,7 @@ The sections below record how 1.0 was reached. They are kept as history.
 | 1.0.0.rc1 | Frozen contract | Skipped by owner decision, 2026-10-26 | Conditions 5 and 6 waived for 1.0.0 (DELTA-008) |
 | 1.0.0 | Compatibility commitment | Fixes and final release verification | Owner reviews evidence and authorizes publication |
 
-Use 0.x.y patches for compatible fixes. Put breaking changes in a planned minor with migration instructions. Add another 0.x iteration only for an unresolved gap, not to fill a version schedule. The public gem is 1.0.2 and 1.1.0 is being released; future publication needs separate authorization.
+Use 0.x.y patches for compatible fixes. Put breaking changes in a planned minor with migration instructions. Add another 0.x iteration only for an unresolved gap, not to fill a version schedule. The public gem is 1.1.0; future publication needs separate authorization.
 
 ### 0.2.0: two small improvements
 

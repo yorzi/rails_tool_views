@@ -1,9 +1,16 @@
+# Post-flight — WORK-20261214-09
+
+- [x] Nine CI jobs and Docs passed on 58960b1 before the annotated tag. Tag CI, Release and post-release Pages passed.
+- [x] The published SHA-256 agrees across RubyGems API, download, GitHub asset and SHA256SUMS. All 35 files match the tag. GitHub Release is Latest and not a prerelease.
+- [x] Stable 1.1.0, `/next/` and `/v0/` serve over HTTPS with the right install commands and canonicals. Internal paths return 404.
+- [x] No provider call or external contact. The registry download, extracted packages, rehearsal clone and temporary GEM_HOME are removed. No server was started.
+
 # Post-flight — WORK-20261214-08
 
 - [x] Changelog dated 2026-12-14, `released: true`, release history row and What's New aligned. The normal release check passes without `--candidate` and refuses a `v1.0.2` tag.
 - [x] Metadata, public docs and records only. Application code, schema, gemspec and lockfiles match `5e1ced0`, whose nine remote CI jobs passed.
 - [x] The owner's release decision and the trials that were not run are recorded in SPEC_BASELINE. Public docs state that the adapter is tested offline only.
-- [ ] Exact CI and Docs on this commit, tag, publication and hosted acceptance: WORK-20261214-09.
+- [x] Exact CI and Docs on this commit, tag, publication and hosted acceptance: WORK-20261214-09.
 
 # Post-flight — WORK-20261214-04..07
 

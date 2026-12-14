@@ -1,6 +1,6 @@
 # 项目状态
 
-2026-12-14（发布）：owner 要求合并到 `main` 并正式发布 1.1.0。发布元数据已就绪，待精确提交的远端 CI 通过后打 `v1.1.0`。付费模型实测未执行，owner 在知情后决定先发布；RubyLLM 适配器继续标为 experimental，公开文档注明只经过离线验证。
+2026-12-14（发布）：owner 要求合并到 `main` 并正式发布 1.1.0。**1.1.0 已公开发布**（v1.1.0→58960b1，精确 CI 九个 job、Docs、tag CI、Release、Pages 全部通过，RubyGems/GitHub Release/SHA256SUMS 一致，稳定 1.1.0、/next/、/v0/ 已上线），见[交付证据](../evidence/RELEASE_1_1_0.md)。付费模型实测未执行，owner 在知情后决定先发布；RubyLLM 适配器继续标为 experimental，公开文档注明只经过离线验证。
 
 2026-12-14（复核）：分支 `feat/rubyllm-1-1-host-integration` 的 1.1.0 候选复核完成，修复 web/worker 分离投递的无效重试按钮、resolver 探测和 demo 的四处缺陷。demo 增加双进程投递模式，`bin/demo` 与 `bin/demo-worker` 纳入端到端测试。本地全矩阵通过。公开版本仍为 1.0.2。待 owner 决定：两家模型实测、发布日期与 `released: true`、打 tag 与发布。见[候选验收](../evidence/V1_1_CANDIDATE.md)。
 

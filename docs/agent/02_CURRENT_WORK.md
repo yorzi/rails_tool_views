@@ -3,7 +3,9 @@
 ## Owner-authorized 1.1.0 release (2026-12-14)
 
 - [x] WORK-20261214-08: fast-forward `main`, 1.1.0 release date, `released: true`, release history, owner decision on the provider trials and the release checks.
-- [ ] WORK-20261214-09: push `main`, exact CI/Docs, annotated `v1.1.0`, OIDC publication, registry/checksum/Release, hosted docs, delivery evidence.
+- [x] WORK-20261214-09: push `main`, exact CI/Docs, annotated `v1.1.0`, OIDC publication, registry/checksum/Release, hosted docs, delivery evidence.
+
+Published 1.1.0 at 58960b1; see ../evidence/RELEASE_1_1_0.md. No next iteration, provider call or future release is automatically authorized. Open for the owner: live provider trials, and whether `action.executed` should carry the interaction ID.
 
 ## 1.1.0 candidate review (2026-12-14)
 

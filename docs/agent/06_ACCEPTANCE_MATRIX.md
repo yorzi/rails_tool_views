@@ -220,3 +220,7 @@ FR-06/07 LOCAL_PASS for delivery split across processes: an action through the m
 ## WORK-20261214-08 — 1.1.0 release metadata (local)
 
 FR-08 / NFR-03 LOCAL_PASS on the release tree: Ruby 3.3.5 / Rails 8.1.4.1 core 154/1337 with eager load, package smoke, upgrades from all seven published versions, docs examples, `verify_release.rb` RELEASE_PACKAGE_PASS (35 files), advisory checks on nine locks, clean install with activated-dependency audit, versioned docs build with 5,222 links and none broken. The other lanes carry over from `5e1ced0` ([remote run 49260973167](https://github.com/yorzi/rails_tool_views/actions/runs/49260973167), nine jobs) and run again on this commit before the tag. Live provider trials: NOT_RUN.
+
+## WORK-20261214-09 — 1.1.0 verified public delivery
+
+FR-06/07/08, NFR-03/05 RELEASE_PASS: immutable v1.1.0→58960b1. Main CI 49262487884 (nine jobs), Docs 49262487962, tag CI 49262887479, Release 49262887594 and Pages 49263517557 all PASS. Published SHA d5322f73… matches API, download, asset and SHA256SUMS, with 35 files identical to the tag. An empty GEM_HOME registry install (57 gems) loads 1.1.0 and its installer without ruby_llm. Stable 1.1.0, `/next/` and `/v0/`: 22 HTTPS entries 200, internal paths 404. Live provider trials NOT_RUN by owner decision. DELTA-008 conditions stay NOT_MET. See ../evidence/RELEASE_1_1_0.md.

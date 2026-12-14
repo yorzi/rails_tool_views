@@ -2,6 +2,12 @@
 
 每个本仓库人工编写的 commit 都有一个新的 WORK 小节和匹配的 Work-ID trailer。此记录是审阅入口，不替代代码、测试或正式发布批准。
 
+### WORK-20261214-09 — 1.1.0 公开交付
+
+FR-06、FR-07、FR-08、NFR-03。`main` 推送 31c89d6..58960b1，该提交的九个 CI job 与 Docs 通过后打带注释的 `v1.1.0`，由既有 OIDC 流程发布。RubyGems API、直接下载、GitHub 附件与 SHA256SUMS 的校验和一致，35 个文件与标签逐字节相同，空 GEM_HOME 从 RubyGems 安装可加载。稳定版 1.1.0、`/next/`、`/v0/` 已上线。运行编号、校验和与验收范围见[交付证据](../evidence/RELEASE_1_1_0.md)。
+
+复核时运行 `gem install rails_tool_views -v 1.1.0`，并对照 RubyGems 页面的 SHA-256 与 Release 附件中的 SHA256SUMS。本提交只改记录。付费模型实测未执行，适配器仍为 experimental；DELTA-008 的开放条件不变。下一次发布需把 `v1.1.0` 加入升级检查。
+
 ### WORK-20261214-08 — 1.1.0 发布元数据
 
 FR-08、NFR-03。owner 要求合并到 `main` 并正式发布 1.1.0。`main` 快进到已通过远端 CI 的 `5e1ced0`，本提交只改发布元数据、公开文档与记录：变更日志日期、`released: true`、发布历史、What's New。付费模型实测未执行，owner 知情后决定先发布，见 SPEC_BASELINE；公开文档写明适配器仍为 experimental，只经过离线验证。

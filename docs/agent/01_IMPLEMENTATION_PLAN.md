@@ -57,4 +57,4 @@ WORK-20261203-01 covers the split-worker option, integration fixes, RubyLLM 2.2.
 
 ## Owner-authorized 1.1.0 release
 
-WORK-20261203-01 and WORK-20261214-01..03 offline candidate → WORK-20261214-04..07 branch review, fixes, demo worker mode and E2E coverage → WORK-20261214-08 release metadata on `main` → WORK-20261214-09 exact CI, annotated v1.1.0, OIDC publication and hosted acceptance.
+WORK-20261203-01 and WORK-20261214-01..03 offline candidate → WORK-20261214-04..07 branch review, fixes, demo worker mode and E2E coverage → WORK-20261214-08 release metadata on `main` → WORK-20261214-09 exact CI, annotated v1.1.0, OIDC publication and hosted acceptance. Evidence: ../evidence/RELEASE_1_1_0.md.
