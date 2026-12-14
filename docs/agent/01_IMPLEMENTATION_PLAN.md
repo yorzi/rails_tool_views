@@ -50,3 +50,7 @@ WORK-20261028-01 review of the post-1.0 audit and RubyLLM 2.0.0 CI → WORK-02 1
 ## Owner-authorized 1.0.2 release
 
 WORK-20261030-01 installer keeps an existing Engine mount and shared-runtime docs (rails_ai_admin DEP-006, DEP-001) → WORK-02 1.0.2 metadata/docs and local release matrix → WORK-03 exact candidate CI, annotated v1.0.2, OIDC publication and hosted acceptance. Evidence: ../evidence/RELEASE_1_0_2.md.
+
+## Local 1.1.0 candidate
+
+WORK-20261203-01 covers the split-worker option, integration fixes, RubyLLM 2.2.3 and the standalone offline Rails host. WORK-20261214-01 refreshes the test bundles, checks provider trial tooling offline and verifies release metadata and the installed candidate. The [candidate evidence](../evidence/V1_1_CANDIDATE.md) records the verification and outstanding release gates.

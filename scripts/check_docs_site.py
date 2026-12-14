@@ -37,3 +37,10 @@ for folder in ['specs','agent','human','evidence','operations','adr']:
  for output in [root,root/'next',*root.glob('v[0-9]*')]:
   assert not (output/folder).exists(),str(output/folder)
 print('Internal records excluded: PASS')
+if re.search(r'^released:\s*false\s*$', config, re.M):
+ version = re.search(r'^version:\s*"([^"]+)"', config, re.M).group(1)
+ candidate = root/'next' if (root/'next').is_dir() else root
+ history = (candidate/'release-history.md').read_text()
+ if f'The next candidate is [{version}](' not in history:
+  raise SystemExit(f'Candidate release history must show {version}')
+ print(f'Candidate version {version}: PASS')

@@ -11,6 +11,10 @@ guide: false
 {{ page.description }}
 {: .fs-6 .fw-300 }
 
+{% unless site.released %}
+The next candidate is [{{ site.version }}]({% link _getting_started/whats-new-in-1-1.md %}). Published versions follow.
+{% endunless %}
+
 | Version | Date | Highlights |
 | --- | --- | --- |
 | [1.0.2](https://github.com/yorzi/rails_tool_views/releases/tag/v1.0.2) | 2026-10-30 | The installer keeps an existing Engine mount; [one runtime per process]({% link _getting_started/configuration.md %}#share-one-runtime) is documented. |

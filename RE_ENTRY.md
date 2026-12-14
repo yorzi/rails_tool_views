@@ -1,7 +1,7 @@
 # Re-entry
 
-Current milestone: 1.0.2 is published (2026-10-30, v1.0.2 at 1964ed5; see docs/evidence/RELEASE_1_0_2.md): the installer keeps an existing Engine mount and Configuration documents one runtime per process, both from the rails_ai_admin consumer's findings. 1.0.1 is published (2026-10-28, v1.0.1 at 7f50284): the RubyLLM adapter requires RubyLLM 2.0, the demo adds an agent chat on RubyLLM's real tool loop, and the guides cover chat integration and importmap hosts. See docs/evidence/RELEASE_1_0_1.md. 1.0.0 (2026-10-26) stays under the owner exception in DELTA-008. Read README.md, SPEC_BASELINE.md, docs/human/01_PROJECT_STATUS.md and docs/agent/02_CURRENT_WORK.md first.
+1.0.2 is the published gem. The local 1.1.0 candidate includes an independent persisted-chat demo on RubyLLM 2.2.3, a payload-aware resolver and opt-in pending delivery for split web/worker deployments. See [candidate evidence](docs/evidence/V1_1_CANDIDATE.md) and [Current Work](docs/agent/02_CURRENT_WORK.md).
 
-Run `bin/check` for the core, eager load, adapter, package, upgrade and docs-example checks; it needs `BUNDLE_GEMFILE=gemfiles/adapter.gemfile bundle install` once. `bin/check --browser` adds the Selenium suite. `bin/demo` installs the adapter bundle and serves the offline demo on 127.0.0.1:3100; stop it with Ctrl-C. Start at `/` (component playground), `/agent` (RubyLLM agent chat), `/v1/customer`, `/v1/support` and `/v1/review`.
+Use `bin/demo` for invoice review and `bin/demo-workbench` for the original examples. Install the core, adapter and demo bundles before `bin/check`. Run the standalone demo's system test from `examples/demo` with `bin/rails test:system`.
 
-Next owner action: decide the roadmap's "Decisions for the owner" and whether to authorize the 1.1 adapter work, starting with a live-provider run. External setup trials and an independent security review still need separate authorization. No future release is automatically authorized.
+Before public release, run `bin/check-dependencies`, obtain approval for and run both provider trials and verify exact candidate CI and docs. The owner requested an offline candidate and deferred live trials.

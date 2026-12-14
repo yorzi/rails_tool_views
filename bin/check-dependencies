@@ -1,0 +1,17 @@
+#!/bin/sh
+# Run outside Bundler so the audit tool uses its own dependencies.
+set -eu
+cd "$(dirname "$0")/.."
+bundle-audit update
+status=0
+for manifest in Gemfile gemfiles/*.gemfile examples/demo/Gemfile docs/site/Gemfile; do
+  lock="$manifest.lock"
+  echo "Checking $lock"
+  if [ ! -s "$lock" ]; then
+    echo "Missing lockfile for $manifest" >&2
+    status=1
+  else
+    bundle-audit check --gemfile-lock "$lock" || status=1
+  fi
+done
+exit "$status"

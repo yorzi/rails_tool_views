@@ -14,6 +14,16 @@ On 2026-10-30 Andy asks to fix the rails_tool_views findings from the rails_ai_a
 
 Andy explicitly authorizes 0.3.0 push, remote verification, publication and documentation commits on 2026-10-19. 0.3 delivery is verified; [actual evidence](../evidence/RELEASE_0_3_0.md) records the immutable tag, remote runs, published checksums and hosted checks. Prior tags remain immutable.
 
+## 1.1.0 offline candidate
+
+See [candidate validation](../evidence/V1_1_CANDIDATE.md). Before tagging, complete the separately authorized provider trials, review advisory results, change the candidate metadata to released, and run CI and docs on the exact approved commit. The previous release remains the stable site until publication.
+
+### Provider trials before tagging
+
+Keep the adapter suite offline. A live run needs separate approval for both model IDs and the total spend. Only then load one provider credential from a protected environment, set `TOOLVIEWS_PROVIDER` to `openai` or `anthropic`, set `TOOLVIEWS_MODEL` to the approved ID and opt in with `TOOLVIEWS_LIVE_SMOKE=1`. Run `BUNDLE_GEMFILE=gemfiles/adapter.gemfile bundle exec ruby examples/provider_smoke.rb` once for that provider. Clear the opt-in after each trial.
+
+The script creates an isolated SQLite database, uses one scoped choice card, dispatches a selection and checks the same chat for a continuation. It disables retries and caps the run at three model requests with 512 output tokens per request. This limits calls but does not enforce a currency budget. Check the provider's billing data before proceeding to another run. Save only sanitized results including model ID, failures by stage, schema rejection or mismatched props, usage and actual spend. A missing SDK estimate is unknown. A one-card trial cannot measure confusion across a mixed catalog.
+
 ## One-time setup
 
 - Public repository: `yorzi/rails_tool_views`; keep private vulnerability reporting enabled.
@@ -34,34 +44,39 @@ bundle exec rake test zeitwerk:check
 bundle exec ruby scripts/package_smoke.rb
 bundle exec ruby scripts/upgrade_smoke.rb
 bundle exec ruby scripts/docs_examples.rb
-BUNDLE_GEMFILE=gemfiles/rails72.gemfile bundle exec rake test zeitwerk:check
+BUNDLE_GEMFILE=gemfiles/rails80.gemfile bundle exec rake test zeitwerk:check
 BUNDLE_GEMFILE=gemfiles/adapter.gemfile bundle exec rake test:adapter
 BUNDLE_GEMFILE=gemfiles/adapter.gemfile DOCS_ADAPTER=1 bundle exec ruby scripts/docs_examples.rb
 BUNDLE_GEMFILE=gemfiles/ruby_llm20.gemfile bundle exec rake test:adapter
+BUNDLE_GEMFILE=gemfiles/ruby_llm20.gemfile DOCS_ADAPTER=1 bundle exec ruby scripts/docs_examples.rb
+(cd examples/demo && RAILS_ENV=test bundle exec bin/rails db:prepare && bundle exec bin/rails test && bundle exec bin/rails test:system && bundle exec ruby ../../scripts/demo_package_smoke.rb)
+bin/check-browser
 bundle exec rake build
 bundle exec ruby scripts/verify_release.rb
+bin/check-dependencies
 ruby scripts/clean_install_smoke.rb --audit
 docs/site/bin/build.sh
 python3 scripts/check_docs_site.py
 ```
 
-`package_smoke.rb` installs the artifact into a fresh Rails host and checks migration, rendering, HTTP actions, validation, restore and eager loading using the development dependency bundle. Refresh the advisory database first with `bundle-audit check --update` (install `bundler-audit` outside the app bundle if needed). `clean_install_smoke.rb --audit` separately resolves dependencies from RubyGems in an empty GEM_HOME and loads the artifact and installer outside the source bundle; it runs the same installed-host migration, rendering and HTTP workflow, then audits the activated gems including Ruby defaults and SQLite. Both temporary install directories are removed on exit.
+`package_smoke.rb` installs the artifact into a fresh Rails host and checks migration, rendering, HTTP actions, validation, restore and eager loading using the development dependency bundle. Refresh the advisory database and check every manifest with `bin/check-dependencies` (install `bundler-audit` outside the app bundle if needed). `clean_install_smoke.rb --audit` separately resolves dependencies from RubyGems in an empty GEM_HOME and loads the artifact and installer outside the source bundle; it runs the same installed-host migration, rendering and HTTP workflow, then audits the activated gems including Ruby defaults and SQLite. Both temporary install directories are removed on exit.
 
 3. Inspect the package manifest, dependency licenses, advisory results, generated site and disclosure URL. Internal records, databases and credentials must not enter either artifact. Review the evidence gaps below as gaps, not PASS.
 4. Add a Progress Ledger section with honest checks and `Work-ID`, run staged linkage, commit and push the release candidate to `main`. Verify that candidate's remote CI and Docs checks before tagging.
 
-For local unreleased candidates, use `bundle exec ruby scripts/verify_release.rb --candidate`. It validates the same package metadata and exclusions while allowing `released: false`. The release workflow never supplies this flag; a normal release check must still refuse an unreleased docs configuration. For a future release, change the changelog date, release history and `released` flag, obtain owner authorization and run the exact candidate through remote CI.
+For local unreleased candidates, use `bundle exec ruby scripts/verify_release.rb --candidate`. It validates the same package metadata and exclusions while allowing `released: false`. The release workflow never supplies this flag; a normal release check must still refuse an unreleased docs configuration. For a future release, date the first changelog section, add the matching tag link and ISO date to the release history table and change the `released` flag, obtain owner authorization and run the exact candidate through remote CI.
 
 ## Publish
 
 For this release, after the exact candidate passes remote CI:
 
 ```sh
-git tag -a v1.0.2 -m "Release RailsToolViews 1.0.2"
-git push origin v1.0.2
+version=$(ruby -r ./lib/rails_tool_views/version -e 'print RailsToolViews::VERSION')
+git tag -a "v$version" -m "Release RailsToolViews $version"
+git push origin "v$version"
 ```
 
-The `Release Gem` workflow runs the full reusable compatibility CI (Ruby 3.3 and 4.0, Rails 7.2 and 8.1, optional RubyLLM and PostgreSQL), metadata/package checks, independent dependency resolution, dependency advisories and versioned documentation builds. Only then can the `release` environment publish through OIDC and create the GitHub Release with the gem and SHA256SUMS.
+The `Release Gem` workflow runs the full reusable compatibility CI (Ruby 3.3 and 4.0, Rails 8.0 and 8.1, optional RubyLLM and PostgreSQL), metadata/package checks, independent dependency resolution, dependency advisories and versioned documentation builds. Only then can the `release` environment publish through OIDC and create the GitHub Release with the gem and SHA256SUMS.
 
 Do not move or reuse a tag after a successful RubyGems upload. If checks fail before publication, fix on main and inspect the exact failed step before deciding how to retry. Published versions are immutable; use a new version for code fixes.
 

@@ -23,33 +23,27 @@ The 2026-10-26 audit added these after 1.0.0. They are patch-sized and need no m
 - The demo adds an agent chat that runs RubyLLM's real tool loop offline, with integration tests.
 - Guides show how to attach `PresentUI` to a chat and continue it safely, and how to register the Stimulus controller in an importmap host.
 
-CI runs the adapter suite on RubyLLM 2.0.0, the new floor, and on 2.1.0. Version 2.1.1 passed locally.
+The 1.0.1 tag tested RubyLLM 2.0.0 and 2.1.0 in CI. Version 2.1.1 passed locally.
 
-### 1.1: make the RubyLLM adapter stable
+### 1.1.0 local candidate, 2026-12-14
 
-The adapter stays experimental until each gap below closes. The provider-free core does not depend on any of them.
+The standalone Rails host exercises RubyLLM 2.2.3's generated `acts_as_chat` records, scoped review actions, reloading, retry and durable delivery receipts. The adapter accepts a payload-aware resolver. The 2.0.0 floor remains covered. See [candidate validation](docs/evidence/V1_1_CANDIDATE.md).
 
-| Gap | Why it is not ready | Done when |
-| --- | --- | --- |
-| Live provider evidence | Only offline transports have exercised the tool. Providers accept different JSON Schema keywords, such as `anyOf`, `maxLength` and `maxItems`, and a rejected schema fails every request. | An owner-authorized run against at least OpenAI and Anthropic presents, acts and continues, with request shapes, failures and cost recorded. The demo's live mode is one way to run it. |
-| Component and props binding | `component` is an enum and `props` accepts any catalog schema, so a model can pair them wrongly. The server rejects the pair with `INVALID_PROPS`, which costs a model round trip. | Live evidence shows how often it happens. Then choose between one tool and one tool per component. |
-| Ownership during continuation | `chat_resolver` receives only `context_ref`. Checking that the chat belongs to the Surface's owner needs a wrapping adapter, as the demo and guide show. | `chat_resolver` can receive the payload as an optional second argument, an additive change. |
-| Persisted chats | Rails hosts usually persist chats with RubyLLM's `acts_as_chat`. The project has tested plain `RubyLLM::Chat` with its own transcript. | An installed host with RubyLLM's generated schema presents, reloads, continues and deduplicates. |
+The adapter stays experimental. Before public release, run authorized OpenAI and Anthropic present/act/continue trials. Record model versions, schema acceptance, mismatched component/props pairs, failure counts and cost. Keep one scoped tool with server-side validation. Narrow the catalog to one component when the task permits; splitting tools across all hosts needs measured provider evidence.
 
-### Decisions for the owner
+### Design decisions for 1.1
 
-These trade-offs came up in the audit. Each is a documented 1.0 behavior, so changing a default is a breaking change.
-
-- **One runtime per process.** Configuration, registry and mount are process-wide, so an admin engine that presents Surfaces inside a host shares the host's scope resolver, adapter and routes. A consumer found this on 2026-10-29; Configuration now documents it. Options: keep one runtime and leave configuration to the host, or design namespaced runtimes as an additive minor once a second consumer shows it needs separate authority.
-
-- **Follow-up recorded as skipped.** When the process that commits an action has no adapter configured, its follow-up is recorded `skipped` for good (ADR 010 keeps FR-06-AC-03). A web tier without adapter configuration in front of a worker that has one drops follow-up work without an error. Options: keep it and document it more prominently, or add an opt-in setting that records `pending` regardless of configuration.
-- **Synchronous delivery.** `auto_deliver` is on by default, so with a live model the action request waits for the model. Options: keep it, since fast host callbacks are unaffected, or have the install generator write `auto_deliver = false` together with a job example.
-- **Automatic importmap pin.** The engine could pin `rails_tool_views_controller` itself, as turbo-rails pins its own module. That saves one line in the host but adds public behavior.
+- Keep one host-owned configuration, registry and mount. Separate namespaces need evidence from a second consumer with independent authority.
+- Keep the default skipped follow-up when the web tier has no adapter. A split worker deployment can opt into `record_pending_without_adapter` and enqueue after commit.
+- Keep synchronous delivery for existing hosts. Recommend `auto_deliver = false` for slow or remote adapters with a host-owned durable queue. The installer shows the opt-in settings.
+- Keep importmap pins explicit in the host. The new demo demonstrates one Stimulus application and one controller registration. Bundler-based hosts can use the documented esbuild alias.
 
 ### Risks to watch
 
+- CI checks Rails 8.0.5.2 for compatibility and Rails 8.1.4.1 as the primary line. Rails 7.2 remains installable but has unresolved advisories. Watch the 8.0 lock as security maintenance has ended. Audit all bundles before tagging.
+
 - Since Chrome 153, chromedriver reports an element replaced by a page load as an unknown error, which broke Capybara's retry and made the browser suite fail intermittently, on the 1.0.0 commit and on CI's Chrome 155 alike. The browser test helper now maps that error back to a stale reference. Watch for other chromedriver changes when runners update Chrome.
-- Sprockets hosts are unverified. MySQL stays outside the supported matrix.
+- An independent Sprockets 4.4.1 / sprockets-rails 3.5.2 host passed asset precompilation, review integration and Chrome checks locally. CI uses Propshaft. MySQL stays outside the supported matrix.
 - 1.0 conditions 5 and 6 stay open under DELTA-008: external setup trials, the bespoke comparison, non-dummy use, an independent security review and the formal baseline disposition.
 
 ## Road to 1.0

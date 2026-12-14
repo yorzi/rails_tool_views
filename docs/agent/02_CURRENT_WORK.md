@@ -1,5 +1,13 @@
 # Current work
 
+## 1.1.0 dependency and release verification (2026-12-14)
+
+- [x] WORK-20261214-01: Refresh compatibility coverage, audit all bundles, exercise the demo and verify the offline candidate and publication checks.
+
+## 1.1.0 local preparation (2026-12-03)
+
+- [x] WORK-20261203-01: Prepare the optional adapter on RubyLLM 2.2.3, exercise a standalone persisted-chat host and verify the compatible local candidate.
+
 ## Owner-requested host integration fixes (2026-11-11)
 
 - [x] WORK-20261111-01: DEP-010 actionable parent-controller diagnostics with independent Rails host coverage. DEP-011 esbuild setup using the bundled Stimulus factory. Verified locally.
@@ -18,7 +26,7 @@ Published 1.0.2 at 1964ed5; see ../evidence/RELEASE_1_0_2.md. No next iteration,
 
 - [x] WORK-20261028-04：制定仓库内独立 Rails demo 计划；owner 选择独立宿主以验证真实 gem 接入。范围为 `examples/demo/`、普通组件往返与持久化 RubyLLM 回复审阅，默认离线。
 
-计划是本地可选材料：`drafts/2026-10-28-standalone-rails-demo-plan.md`，不纳入版本控制。当前仅完成规划，应用尚未实现；下一步收到实施指令后激活阶段 A（独立宿主、安装器及 `acts_as_chat` 探针）。不自动启动新版本、provider 调用或发布。
+计划是本地可选材料：`drafts/2026-10-28-standalone-rails-demo-plan.md`，不纳入版本控制。截至 2026-10-28 仅完成规划。2026-12-03 的实现和验收见 WORK-20261203-01。不自动启动新版本、provider 调用或发布。
 
 ## Owner-authorized review and 1.0.1 release (2026-10-28)
 

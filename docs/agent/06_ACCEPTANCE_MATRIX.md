@@ -204,3 +204,11 @@ Test-only. Record-commit CI 40978385564 failed Ruby 4.0 and PostgreSQL on seed o
 ## WORK-20261111-01 — independent host configuration and esbuild
 
 FR-08 / NFR-03 LOCAL_PASS for these integration paths. The independent host suite passes on Rails 7.2.3.2, 8.1.4 and 8.1.4.1. It checks both controller errors in eager and lazy hosts and checks eager boot with an explicit HTML parent. Core on Rails 8.1.4 passes 151 tests and 1,304 assertions with eager load. The packaged-host smoke, docs examples, lint and versioned site build pass. A disposable esbuild 0.28.2 build resolves the alias from the locally installed gem and registers the resulting subclass with Stimulus 3.2.2. Remote CI and browser interaction were not checked in this work unit.
+
+## WORK-20261203-01 — offline 1.1.0 candidate
+
+FR-02/03/04/05/06/07/08 LOCAL_PASS for the generated persisted-chat host, both renderers, scoped confirmation, role and tenant boundaries, repeated/concurrent delivery, installed-gem restart, new worker option and upgrade history. OpenAI and Anthropic transports were scripted. Advisory audit remains blocked on the Rails 7.2 compatibility lock. See [candidate validation](../evidence/V1_1_CANDIDATE.md) for per-lane results and release limits.
+
+## WORK-20261214-01 — dependency and release verification
+
+FR-08 / NFR-03 LOCAL_PASS on the refreshed [1.1.0 candidate](../evidence/V1_1_CANDIDATE.md). All nine current locks and the installed dependency set passed advisory checks. CI now covers 8.0.5.2 and 8.1.4.1. The historical 7.2 result is functional evidence only. FR-06 and FR-07 passed with both scripted provider protocols on both SDK versions. Live providers, remote CI and publication remain unverified.

@@ -1,0 +1,32 @@
+---
+layout: default
+title: "What Is New in 1.1"
+nav_order: 5
+description: "Run a persisted RubyLLM chat in a Rails host and keep requested follow-ups for a separate worker."
+---
+
+# {{ page.title }}
+
+{{ page.description }}
+
+After reading this guide, you will know:
+
+* Run the standalone invoice review demo.
+* Choose how a web process records follow-ups.
+* Use the interaction payload when resolving a chat.
+
+## Try the standalone host
+
+```sh
+bin/demo
+```
+
+Open the review page, request a draft, edit it, and confirm. Refresh the transcript to see the confirmation in the saved chat. Switch to the team lead to queue the reviewed reply. The [demo guide]({% link _getting_started/demo.md %}) also shows how to run the original workbench.
+
+## Deliver from a worker
+
+Set `record_pending_without_adapter = true` if only the worker loads your adapter. Set `auto_deliver = false` if the host schedules delivery. Use the [host job example]({% link _advanced/continuation.md %}#run-a-host-job-after-commit) to resolve current authority and deliver after commit. Existing configurations keep their delivery behavior.
+
+## Resolve the owner from the interaction
+
+Your RubyLLM chat resolver can declare a second positional parameter for the interaction payload. Use its Surface ID with the context reference to look up the owner. See [RubyLLM Integration]({% link _advanced/ruby-llm.md %}#continue-the-chat) for a complete example. The adapter remains experimental during offline qualification.

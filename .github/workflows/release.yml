@@ -34,10 +34,7 @@ jobs:
       - name: Check dependency advisories
         run: |
           gem install bundler-audit --no-document
-          bundle-audit check --update
-          for lock in gemfiles/*.lock docs/site/Gemfile.lock; do
-            bundle-audit check --gemfile-lock "$lock"
-          done
+          bin/check-dependencies
       - name: Resolve and audit outside the source bundle
         run: ruby scripts/clean_install_smoke.rb --audit
       - name: Install documentation dependencies

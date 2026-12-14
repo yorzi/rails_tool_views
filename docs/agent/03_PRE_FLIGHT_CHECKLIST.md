@@ -1,3 +1,11 @@
+# Pre-flight — WORK-20261214-01
+
+Andy requests dependency review and verification before release. Continue the existing 1.1.0 work on feat/rubyllm-1-1-host-integration at a0c5caf (official base 31c89d6). All 59 Spec files match 0ea28b1. FR-08 and NFR-03 cover distribution. Preserve the gemspec range and optional adapter, retest historical compatibility, replace the affected test stack with a patched line and check every lock without exceptions. Verify both SDK endpoints, browser, databases, upgrade paths, independent installation, documentation and release guards. No schema or product change. No paid requests, tags or publication.
+
+# Pre-flight — WORK-20261203-01
+
+Andy requests local 1.1.0 release preparation and delegates the roadmap design choices. Official main is 31c89d6. The feature branch includes the previously verified a0c5caf host fixes. Scope covers FR-02/03/04/05/06/07/08, the standalone demo, additive adapter behavior, both SDK matrix endpoints, package and upgrade checks. Keep the core provider-independent and its existing defaults compatible. The demo owns its own schema and local-only data. External adoption, formal review and live-provider runs require separate evidence.
+
 # Pre-flight record — WORK-20261111-01
 
 - Owner requests DEP-010 and DEP-011 fixes on clean main at `31c89d6`. Reviewed the entrypoint, pinned baseline and tracked Spec snapshot, current work, Spec Delta Protocol, ADR 004, acceptance matrix and host integration guides.

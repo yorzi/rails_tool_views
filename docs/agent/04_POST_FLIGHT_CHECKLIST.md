@@ -1,3 +1,13 @@
+# Post-flight — WORK-20261214-01
+
+FR-08 and NFR-03 passed locally for the [candidate matrix](../evidence/V1_1_CANDIDATE.md). The default SDK and demo stay at RubyLLM 2.2.3. The compatibility CI change preserves the gemspec. No new schema, authorization, deployment or product decision. Updated the roadmap, public contract, upgrade guide, operations checklist, project status, acceptance and ledger. The release guards remain active. Provider qualification and exact remote checks are pending. The isolated database, browser sessions and docs preview stopped.
+
+# Post-flight — WORK-20261203-01
+
+- Verified the independent demo, packaged/restarted host, browser, compatibility and SDK matrices, PostgreSQL, upgrade fixtures, documentation and advisory boundaries in [candidate validation](../evidence/V1_1_CANDIDATE.md).
+- The core gains an opt-in pending status under DELTA-009. Default behavior, persisted engine schema and core dependency declarations are unchanged. Demo tables, fake identities, scripted model and local outbox belong to the example host only.
+- Updated guides, roadmap, architecture, runtime flow and current scope. The public gem remains 1.0.2. Live provider, formal review and external adoption gates remain open. Local test servers, drivers and the temporary PostgreSQL instance exited.
+
 # Post-flight record — WORK-20261111-01
 
 - [x] DEP-010: independent hosts without `ApplicationController` and with an API-only parent report how to set `config.parent_controller` during eager load or on first controller load. Both boot eagerly with an explicit HTML parent. Existing authenticated host subclass coverage passes.

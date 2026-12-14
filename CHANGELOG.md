@@ -1,7 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [1.1.0] - Unreleased
 
+- Keep requested interactions pending for a separate worker with the opt-in `record_pending_without_adapter` setting. Existing defaults and engine migrations are unchanged.
+- Let a RubyLLM chat resolver accept the interaction payload as a second argument. Single-schema catalogs send their props schema directly. The adapter matrix covers RubyLLM 2.0.0 and 2.2.3.
+- Start an independent offline Rails host with `bin/demo`. It persists RubyLLM tool calls, reviews and deduplicated follow-ups. The original demo remains available with `bin/demo-workbench`.
+- Load the declared Turbo dependency in the engine entry point so that mounted action responses work when the host has no explicit Turbo Gemfile entry.
+- Move the compatibility job from Rails 7.2 to 8.0.5.2. The gemspec still accepts Rails 7.2. Use a maintained Rails 8.1 release for deployment.
 - Fix: report how to set `config.parent_controller` when the configured controller is missing or cannot render HTML.
 - Docs: show how to bundle and register the shipped Stimulus controller with esbuild.
 

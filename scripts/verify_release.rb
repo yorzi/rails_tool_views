@@ -3,6 +3,7 @@
 # Package checks after building. --candidate permits unreleased docs locally;
 # release CI omits it and must refuse an unreleased configuration.
 require "rubygems/package"
+require "date"
 require "yaml"
 require_relative "../lib/rails_tool_views/version"
 
@@ -13,7 +14,16 @@ config = YAML.load_file("docs/site/_config.yml")
 abort "Docs version differs" unless config.fetch("version") == version
 candidate = ARGV.include?("--candidate")
 abort "Docs are not marked released" unless candidate || config.fetch("released") == true
-abort "Missing changelog section" unless File.readlines("CHANGELOG.md").any? { |line| line.start_with?("## [#{version}]") }
+heading = File.foreach("CHANGELOG.md", chomp: true).find { |line| line.start_with?("## [") }
+prefix = "## [#{version}] - "
+abort "Latest changelog section must be #{version}" unless heading&.start_with?(prefix)
+date = heading.delete_prefix(prefix)
+unless candidate && date == "Unreleased" && !config.fetch("released")
+  abort "Expected an ISO release date in CHANGELOG.md" unless /\A\d{4}-\d{2}-\d{2}\z/.match?(date) && Date.iso8601(date).to_s == date
+  history = File.read("docs/site/_reference/release-history.md")
+  row = "| [#{version}](https://github.com/#{config.fetch("repository")}/releases/tag/v#{version}) | #{date} |"
+  abort "Release history must match the tag and changelog date" unless history.lines.any? { |line| line.start_with?(row) }
+end
 
 package = Gem::Package.new("pkg/rails_tool_views-#{version}.gem")
 package.verify

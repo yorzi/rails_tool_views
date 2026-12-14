@@ -6,6 +6,19 @@ on:
 permissions:
   contents: read
 jobs:
+  candidate:
+    if: github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: bundle exec rake build
+      - run: env -u GITHUB_REF_NAME bundle exec ruby scripts/verify_release.rb --candidate
+      - run: gem install bundler-audit --no-document
+      - run: bin/check-dependencies
   core:
     runs-on: ubuntu-latest
     strategy:

@@ -2,7 +2,7 @@
 layout: default
 title: "Upgrading"
 nav_order: 2
-description: "Upgrade from 0.4 to 1.0 without a migration or a change to saved data."
+description: "Upgrade your existing RailsToolViews host and preserve its saved views."
 ---
 
 # {{ page.title }}
@@ -12,25 +12,36 @@ description: "Upgrade from 0.4 to 1.0 without a migration or a change to saved d
 
 After reading this guide, you will know:
 
-* Install 1.0 and keep saved data.
+* Upgrade a 1.0 host and keep its saved data.
 * Update RubyLLM before the 1.0.1 adapter loads.
 * Update code that rescued raw registration or identifier exceptions.
 * Configure every delivery worker with its adapter.
 * Resolve uncertain deliveries and page through cleanup.
 * Keep focus, styling and supported versions in view.
 
-## Install 1.0
+## Upgrade from 1.0 to 1.1
+
+{% unless site.released %}
+To test the candidate, point your host at the local checkout. Keep the published version in production.
+{% endunless %}
 
 ```ruby
 # Gemfile
-gem "rails_tool_views", "~> 1.0"
+{% unless site.released %}gem "rails_tool_views", path: "/path/to/rails_tool_views"{% else %}gem "rails_tool_views", "~> 1.1"{% endunless %}
 ```
 
 ```sh
 bundle update rails_tool_views
+bin/rails zeitwerk:check
 ```
 
-There is no new migration or runtime dependency. Existing Surfaces, action receipts, presentation correlations, component digests and delivery keys remain valid. The upgrade check saves data with every published release from 0.1.0 through 1.0.1 and replays it with {{ site.version }}.
+Check an existing saved view and replay a prior action in a test database before rolling out the update. Use a maintained Rails 8.1 patch release for deployment.
+
+Existing 1.0.2 hosts need no engine migration. If you have a one-argument RubyLLM chat resolver, you can keep it. Accept a second positional argument to check the referenced Surface against the chat owner. RubyLLM remains optional. The demo has its own SQLite database and uses RubyLLM’s generated models.
+
+With RubyLLM 2.2, match a stored tool result to the SDK tool call’s ID. RubyLLM tracks the provider’s wire ID separately. Keep both when saving your own transcript, or use the SDK’s persisted chat models. The [1.1 guide]({% link _getting_started/whats-new-in-1-1.md %}) covers worker delivery settings.
+
+Existing Surfaces, action receipts, presentation correlations, component digests and delivery keys remain valid. The upgrade check saves data with every published release from 0.1.0 through 1.0.2 and replays it with {{ site.version }}.
 
 Hosts on 0.3 or earlier first follow the [0.4 upgrade guide](https://github.com/yorzi/rails_tool_views/blob/v0.4.0/docs/site/_reference/upgrading.md). It covers draining old workers and delivering after commit.
 
