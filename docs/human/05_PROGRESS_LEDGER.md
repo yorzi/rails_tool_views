@@ -2,6 +2,11 @@
 
 每个本仓库人工编写的 commit 都有一个新的 WORK 小节和匹配的 Work-ID trailer。此记录是审阅入口，不替代代码、测试或正式发布批准。
 
+### WORK-20261216-01 — SECURITY.md 写明当前受支持的发布线
+
+维护修复，来自 owner 对已发布 gem 的审计（OWNER_AUDIT 2026-12-16 T1）。1.1.0 安装包内的 `SECURITY.md` 第 3 行仍写“The 0.1.x release line receives security fixes.”，按字面理解，用户安装的 1.x 不在安全修复范围内。改为“The latest 1.x minor release receives security fixes.”，其余政策文字不变。`scripts/verify_release.rb` 新增检查：`SECURITY.md` 必须提到发布线，且只能是当前主版本（`1.x`）；发布清单补一句说明，主版本升级时要同步改这句。
+
+复核时在本提交运行 `bundle exec rake build && bundle exec ruby scripts/verify_release.rb --candidate`，应输出 `CANDIDATE_PACKAGE_PASS`；把第 3 行改回 `0.1.x` 再运行，应报 `SECURITY.md must name only the 1.x release line, found ["0"]`。修复前的 `0a06c41` 加上新检查已确认报错；去掉“必须提到”或“只能是当前主版本”任一条件，都有对应输入不再报错。“最新 1.x 小版本”是建议措辞，具体支持范围由 owner 决定。只改文档与发布检查脚本，gem 代码、迁移与依赖不变；已发布的 1.1.0 仍带旧文字，需下次发布才更新。
 ### WORK-20261216-03 — PR 上的 CI 账本检查读 PR 自己的提交
 
 维护修复。本仓库首次开 PR（#1、#2）后，`pull_request` 触发的三个 core job 都在最后一步失败：`actions/checkout` 在 PR 事件下检出 GitHub 临时生成的合并提交（`refs/pull/N/merge`），`--range HEAD` 把它也算进去，而它没有、也无法带 `Work-ID:` trailer，报 `exactly one Work-ID trailer required`。同一 job 的测试与各项 smoke 全部通过，同一 head 的 `push` 运行也通过。现在 PR 事件改为检查 `github.event.pull_request.head.sha`，即 PR 自己的提交；`push` 等其他事件仍用 `HEAD`，行为不变。

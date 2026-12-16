@@ -12,6 +12,9 @@ tag = ENV.fetch("GITHUB_REF_NAME", "v#{version}")
 abort "Tag #{tag} does not match v#{version}" unless tag == "v#{version}"
 config = YAML.load_file("docs/site/_config.yml")
 abort "Docs version differs" unless config.fetch("version") == version
+supported = File.read("SECURITY.md", encoding: "UTF-8").scan(/\b(\d+)(?:\.\d+)*\.x\b/).flatten
+major = version.split(".").first
+abort "SECURITY.md must name only the #{major}.x release line, found #{supported}" unless supported.any? && supported.all?(major)
 candidate = ARGV.include?("--candidate")
 abort "Docs are not marked released" unless candidate || config.fetch("released") == true
 heading = File.foreach("CHANGELOG.md", chomp: true).find { |line| line.start_with?("## [") }
