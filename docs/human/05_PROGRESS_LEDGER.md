@@ -2,6 +2,12 @@
 
 每个本仓库人工编写的 commit 都有一个新的 WORK 小节和匹配的 Work-ID trailer。此记录是审阅入口，不替代代码、测试或正式发布批准。
 
+### WORK-20261216-03 — PR 上的 CI 账本检查读 PR 自己的提交
+
+维护修复。本仓库首次开 PR（#1、#2）后，`pull_request` 触发的三个 core job 都在最后一步失败：`actions/checkout` 在 PR 事件下检出 GitHub 临时生成的合并提交（`refs/pull/N/merge`），`--range HEAD` 把它也算进去，而它没有、也无法带 `Work-ID:` trailer，报 `exactly one Work-ID trailer required`。同一 job 的测试与各项 smoke 全部通过，同一 head 的 `push` 运行也通过。现在 PR 事件改为检查 `github.event.pull_request.head.sha`，即 PR 自己的提交；`push` 等其他事件仍用 `HEAD`，行为不变。
+
+复核时看本 PR 的 `pull_request` 运行：三个 core job 的账本检查应通过。对照 #1、#2 修改前的 `pull_request` 运行（同样报上面的错误）。本地用 `git merge --no-ff` 模拟合并提交，`--range HEAD` 报同一错误，改用 PR head 后不再检查该合并提交。只改 CI 配置与记录，gem 代码、文档站与依赖不变。
+
 ### WORK-20261214-09 — 1.1.0 公开交付
 
 FR-06、FR-07、FR-08、NFR-03。`main` 推送 31c89d6..58960b1，该提交的九个 CI job 与 Docs 通过后打带注释的 `v1.1.0`，由既有 OIDC 流程发布。RubyGems API、直接下载、GitHub 附件与 SHA256SUMS 的校验和一致，35 个文件与标签逐字节相同，空 GEM_HOME 从 RubyGems 安装可加载。稳定版 1.1.0、`/next/`、`/v0/` 已上线。运行编号、校验和与验收范围见[交付证据](../evidence/RELEASE_1_1_0.md)。

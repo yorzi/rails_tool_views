@@ -45,7 +45,7 @@ jobs:
       - run: bundle exec ruby scripts/package_smoke.rb
       - run: bundle exec ruby scripts/upgrade_smoke.rb
       - run: bundle exec ruby scripts/docs_examples.rb
-      - run: node scripts/check-progress-ledger.mjs --range HEAD
+      - run: node scripts/check-progress-ledger.mjs --range ${{ github.event.pull_request.head.sha || 'HEAD' }}
   adapter:
     runs-on: ubuntu-latest
     strategy:
