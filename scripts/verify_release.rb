@@ -4,6 +4,8 @@
 # release CI omits it and must refuse an unreleased configuration.
 require "rubygems/package"
 require "date"
+require "pathname"
+require "tmpdir"
 require "yaml"
 require_relative "../lib/rails_tool_views/version"
 
@@ -46,5 +48,15 @@ forbidden = files.select do |path|
     path.match?(%r{(?:\A|/)(?:storage|log|tmp|vendor|node_modules|\.git)(?:/|\z)})
 end
 abort "Forbidden package files: #{forbidden}" unless forbidden.empty?
+Dir.mktmpdir("rails_tool_views-docs-") do |directory|
+  package.extract_files(directory, "*.md")
+  broken = Dir.glob("**/*.md", base: directory).flat_map do |document|
+    File.read(File.join(directory, document), encoding: "UTF-8").scan(/\]\(([^)\s#]+)/).flatten.filter_map do |target|
+      next if target.match?(/\A[a-z][a-z0-9+.-]*:/i)
+      "#{document} -> #{target}" unless files.include?(Pathname(File.dirname(document)).join(target).cleanpath.to_s)
+    end
+  end
+  abort "Packaged Markdown links to files the gem does not ship: #{broken}" unless broken.empty?
+end
 abort "Core must not depend on RubyLLM" if spec.runtime_dependencies.any? { |dependency| dependency.name == "ruby_llm" }
 puts "#{candidate ? "CANDIDATE_PACKAGE_PASS" : "RELEASE_PACKAGE_PASS"}: #{spec.full_name}, #{files.length} reviewed files, tag/docs/changelog/license/MFA metadata aligned"

@@ -13,6 +13,12 @@
 
 复核时看本 PR 的 `pull_request` 运行：三个 core job 的账本检查应通过。对照 #1、#2 修改前的 `pull_request` 运行（同样报上面的错误）。本地用 `git merge --no-ff` 模拟合并提交，`--range HEAD` 报同一错误，改用 PR head 后不再检查该合并提交。只改 CI 配置与记录，gem 代码、文档站与依赖不变。
 
+### WORK-20261216-02 — 安装包内 README 的失效链接
+
+维护修复，来自 owner 对已发布 gem 的审计（OWNER_AUDIT 2026-12-16 T2）。gemspec 只打包 `app`、`config`、`db`、`lib` 与 README、CHANGELOG、SECURITY、LICENSE，但 README 第 5 行链接 `ROADMAP.md`、第 31 行链接 `CONTRIBUTING.md`，在安装后的 gem 和 RubyGems 页面上都打不开。两处改为指向 `main` 的 GitHub 绝对地址，其余链接不变。`scripts/verify_release.rb` 新增检查：解出安装包里的 Markdown 文件，相对链接必须指向包内文件；发布清单第 3 步补一句说明。
+
+复核时在本提交运行 `bundle exec rake build && bundle exec ruby scripts/verify_release.rb --candidate`，应输出 `CANDIDATE_PACKAGE_PASS`。修复前的 `0a06c41` 加上新检查报 `README.md -> ROADMAP.md`、`README.md -> CONTRIBUTING.md` 两项；去掉对 `https:` 等外部链接的跳过，检查会把 README 的外部链接误报。两个新地址实测返回 200。链接指向 `main` 而非 `v1.1.0`，因为两份文件都是持续维护的文档。只改文档与发布检查脚本，gem 代码、迁移与依赖不变；已发布的 1.1.0 仍带旧链接，需下次发布才更新。
+
 ### WORK-20261214-09 — 1.1.0 公开交付
 
 FR-06、FR-07、FR-08、NFR-03。`main` 推送 31c89d6..58960b1，该提交的九个 CI job 与 Docs 通过后打带注释的 `v1.1.0`，由既有 OIDC 流程发布。RubyGems API、直接下载、GitHub 附件与 SHA256SUMS 的校验和一致，35 个文件与标签逐字节相同，空 GEM_HOME 从 RubyGems 安装可加载。稳定版 1.1.0、`/next/`、`/v0/` 已上线。运行编号、校验和与验收范围见[交付证据](../evidence/RELEASE_1_1_0.md)。
