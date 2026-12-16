@@ -64,7 +64,7 @@ python3 scripts/check_docs_site.py
 3. Inspect the package manifest, dependency licenses, advisory results, generated site and disclosure URL. Internal records, databases and credentials must not enter either artifact. Review the evidence gaps below as gaps, not PASS.
 4. Add a Progress Ledger section with honest checks and `Work-ID`, run staged linkage, commit and push the release candidate to `main`. Verify that candidate's remote CI and Docs checks before tagging.
 
-For local unreleased candidates, use `bundle exec ruby scripts/verify_release.rb --candidate`. It validates the same package metadata and exclusions while allowing `released: false`. The release workflow never supplies this flag; a normal release check must still refuse an unreleased docs configuration. For a future release, date the first changelog section, add the matching tag link and ISO date to the release history table and change the `released` flag, obtain owner authorization and run the exact candidate through remote CI.
+For local unreleased candidates, use `bundle exec ruby scripts/verify_release.rb --candidate`. It validates the same package metadata and exclusions while allowing `released: false`. The release workflow never supplies this flag; a normal release check must still refuse an unreleased docs configuration. Both modes refuse a `SECURITY.md` that names a release line other than the current major version, so update that sentence with a major release. For a future release, date the first changelog section, add the matching tag link and ISO date to the release history table and change the `released` flag, obtain owner authorization and run the exact candidate through remote CI.
 
 ## Publish
 
